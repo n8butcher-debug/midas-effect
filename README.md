@@ -4,7 +4,11 @@
 
 **[Open the interactive story](https://n8butcher-debug.github.io/midas-effect/)** · [Explore the seasons](https://n8butcher-debug.github.io/midas-effect/#seasons) · [See the launch recommendation](https://n8butcher-debug.github.io/midas-effect/#recommendation)
 
-I thought crossover bosses like Deadpool and Iron Man would explain why some Fortnite seasons scored so highly. But Midas and Deadpool had something in common. Both dropped a Mythic weapon and a vault keycard. Five seasons had multiple bosses who each dropped a Mythic and unlocked a vault. They averaged **78.8 out of 100**, compared with **60.4** for the other 25 seasons with bosses.
+You and three friends beat Midas, a boss in Fortnite. One of you gets his gun. What do the other three get?
+
+Midas also drops a keycard. It opens a vault full of gear the team can split. I wanted to know whether players rated seasons higher when several bosses offered both rewards.
+
+I compared 30 seasons with bosses using Fortnite.GG player ratings. In five, at least two bosses each offered a signature item or ability and access to a vault. Those five averaged **78.8 out of 100** against **60.4** for the other 25, an **18.4-point gap**.
 
 ## Does one season explain it?
 
@@ -19,15 +23,21 @@ I took out one season at a time. Removing Top Secret, Midas’ season, reduced t
 | Day-one rosters | 4 | 25 | +16.0 |
 | Day-one rosters with the same total boss count | 2 | 8 | +7.1 |
 
-I’d prioritize those rewards at launch. The last row shows why I’m cautious about the size of the gap. Only three- and four-boss launches had seasons on both sides. The gaps were +9.5 and +4.5 points respectively, with just one qualifying season in each. Neither five-boss launch had a comparison. No launch seasons could be matched on both chapter and boss count.
+The last row shows why I’m cautious about the size of the gap. Only three- and four-boss launches had seasons on both sides. The gaps were +9.5 and +4.5 points respectively, with just one qualifying season in each. Neither five-boss launch had a comparison. No launch seasons could be matched on both chapter and boss count.
 
 For each matched comparison I averaged the differences within groups, weighting by `a × b / (a + b)` for the two sample sizes. This gives more weight to groups with more seasons on both sides. Each row uses only seasons that can contribute to that comparison.
 
 ## What about the crossovers?
 
-Across 30 seasons with bosses, the 16 with any crossover boss averaged 64.9 against 61.8 for the other 14. Among the seasons with only Fortnite originals, the two with multiple bosses offering both rewards still led the other 12 by 11.2 points.
+I originally thought guest bosses like Marvel’s Deadpool were the big draw. Across 30 seasons with bosses, the 16 with any crossover boss averaged 64.9 against 61.8 for the other 14. Among the seasons with only Fortnite originals, the two with multiple bosses offering both rewards still led the other 12 by 11.2 points.
 
-The strongest combination on paper was multiple bosses with both rewards, including a crossover. Those three seasons averaged 83.8. Counting only launch rosters leaves one qualifying crossover season, Underground. That’s too little evidence to isolate a crossover advantage.
+All five seasons with multiple bosses offering both rewards made the top ten. The three where a guest offered both ranked **first, second and third** out of 30. They averaged 83.8. But Deadpool joined Top Secret in week seven. Count only bosses present at launch and just one season, Underground, still meets both conditions.
+
+## My advice to Epic Games
+
+Launch each season with several bosses like Midas. Give each one a signature prize for one player and a vault full of gear for the team. I’d keep the crossovers, too. If I beat Deadpool, I want his pistols. If my friend grabs them first, I still want that key.
+
+That’s my take on what makes a fight worth taking. Players rated whole seasons. The ratings can’t tell us whether sharing the gear made a team happier.
 
 ## Reproduce the results
 

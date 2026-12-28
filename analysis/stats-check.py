@@ -178,6 +178,12 @@ def sensitivity(rows):
     for g in joint:
         print(f'  Chapter {g[0]["chapter"]}, {g[0]["total"]} bosses:', descriptive(g, multi))
 
+print(f"\nSeasons with 2+ qualifying bosses ranked among all {len(regular)} boss seasons excluding throwbacks")
+for rank, row in enumerate(sorted(regular, key=lambda r: -r["rating"]), 1):
+    if multi(row):
+        guest = "guest with both rewards" if crossover(row) else "originals with both rewards"
+        print(f'  #{rank}  {row["title"]}  {row["rating"]:.2f}  {guest}')
+
 print("\nFull-season sensitivity checks excluding both throwbacks")
 sensitivity(regular)
 print("\nLaunch sensitivity checks excluding both throwbacks")
