@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Midas Effect — Do great bosses make better Fortnite seasons?</title>
 <meta name="theme-color" content="#031424">
-<meta name="description" content="Four players beat a Fortnite boss. One gets his gun. What do the other three get? I looked at 43 seasons of player ratings to see what made Midas stand out.">
+<meta name="description" content="Do great bosses make better Fortnite seasons? I looked at 43 seasons of player ratings and found a clue in what Midas and Deadpool both gave players.">
 <meta name="author" content="Nathan Butcher">
 <link rel="canonical" href="https://n8butcher-debug.github.io/midas-effect/">
 <meta property="og:url" content="https://n8butcher-debug.github.io/midas-effect/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Midas Effect | Fortnite Season Ratings">
-<meta property="og:description" content="Four players beat a Fortnite boss. One gets his gun. What do the other three get? I looked at 43 seasons of player ratings to see what made Midas stand out.">
+<meta property="og:description" content="Do great bosses make better Fortnite seasons? I looked at 43 seasons of player ratings and found a clue in what Midas and Deadpool both gave players.">
 <meta property="og:image" content="https://n8butcher-debug.github.io/midas-effect/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -965,7 +965,8 @@ footer .row{align-items:flex-start;flex-direction:column}
 
 /* The four-player story stays on the main path. The checks open below it. */
 #filmTitle p{max-width:min(34vw,438px);text-wrap:pretty}
-#filmTitle .hook,#filmResult .hook{font-weight:700;margin-top:12px;color:white}
+#filmTitle .question{font-weight:700;color:white;font-size:clamp(1.45rem,2.25vw,2.35rem);line-height:1.2;text-wrap:balance;max-width:min(38vw,535px)}
+#filmTitle .question+p,#filmResult p+p{margin-top:15px}
 #filmResult strong{font-size:clamp(3.7rem,7.6vw,8rem)}
 #filmTitle .filmActions{margin-top:clamp(23px,3.6vh,42px)}
 #filmResult p{max-width:min(36vw,430px)}
@@ -1018,7 +1019,8 @@ footer .row{align-items:flex-start;flex-direction:column}
 }
 @media(max-aspect-ratio:97/100){
  #filmTitle p,#filmResult p{max-width:min(490px,98%);margin-top:16px;font-size:clamp(1rem,2.2svh,1.35rem)}
- #filmTitle .hook,#filmResult .hook{margin-top:8px}
+ #filmTitle .question{font-size:clamp(1.22rem,2.85svh,1.75rem);max-width:min(490px,100%)}
+ #filmTitle .question+p,#filmResult p+p{margin-top:10px}
  #filmResult strong{font-size:min(15vw,8svh)}
 }
 @media(max-width:760px){
@@ -1047,6 +1049,14 @@ footer .row{align-items:flex-start;flex-direction:column}
  #filmTitle h1{font-size:11svh}
  #filmTitle .filmActions{margin-top:13px}
  #filmResult strong{font-size:11svh}
+ #filmTitle .question{font-size:clamp(1rem,4svh,1.32rem);max-width:51vw}
+ #filmTitle .question+p,#filmResult p+p{margin-top:6px}
+}
+/* Keep the two opening titles readable over the gold vault on shorter screens. */
+#filmResult strong{text-shadow:0 2px 5px #03101dd9,0 6px 28px #03101dbd}
+@media(max-aspect-ratio:97/100) and (max-height:740px){
+ #filmResult{background:linear-gradient(to top,#040915 5%,#040915ba 49%,#04091573 68%,transparent 86%)}
+ #filmTitle h1{text-shadow:0 3px 6px #020e1b,0 5px 28px #020e1b}
 }
 
 </style>
@@ -1076,15 +1086,15 @@ footer .row{align-items:flex-start;flex-direction:column}
 <div class="wrap">
 <div id="filmTitle">
 <h1>The Midas<br><em>Effect</em></h1>
-<p>You and three friends take down Midas, a boss in Fortnite. One of you gets his gun.</p>
-<p class="hook">What do the other three get?</p>
+<p class="question">Do great bosses make better Fortnite seasons?</p>
+<p>In Fortnite, you can fight powerful enemies called bosses. The rewards change from season to season.</p>
 <div class="filmActions"><a class="unlock" href="#reveal"><span aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6.5" y="2.5" width="15" height="23" rx="7.5"/><path d="M14 8v4"/></svg></span> Scroll to unlock</a><a href="#findings">Skip to charts</a></div>
 </div>
 <div id="filmResult">
-<strong>A vault full<br>of gear.</strong>
-<p>Midas also dropped a keycard. It opened a room full of weapons and supplies your whole team could share.</p>
-<p class="hook">Did players give higher ratings to seasons with more bosses like Midas?</p>
-<a href="#findings">See the ratings</a>
+<strong>My bet was<br>on Deadpool.</strong>
+<p>I thought seasons with famous guest bosses would score higher. Marvel’s Deadpool was in the highest-rated season on Fortnite.GG.</p>
+<p>So was Midas, a Fortnite original. Beat either boss and you got his signature weapon and a key to a vault full of gear.</p>
+<a href="#findings">Compare the seasons</a>
 </div>
 </div>
 </div>
@@ -1095,8 +1105,8 @@ footer .row{align-items:flex-start;flex-direction:column}
 <div class="wrap filmPanel">
 <div class="split intro">
 <div class="story">
-<h2 id="rewardTitle">Five seasons<br> stood out</h2>
-<p class="stillContext">Midas also dropped a keycard. It opened a vault full of weapons and supplies your whole team could share.</p>
+<h2 id="rewardTitle">What about<br> the rewards?</h2>
+<p class="stillContext">I thought seasons with famous guest bosses would score higher. Marvel’s Deadpool was in the highest-rated season on Fortnite.GG. So was Midas, a Fortnite original. Beat either boss and you got his signature weapon and a key to a vault full of gear.</p>
 <p id="sampleStory"></p>
 <p id="mainInsight" aria-live="polite"></p>
 <p class="aside">Players rated whole seasons. The scores can’t tell us how much the fights mattered compared with the map or other changes.</p>
@@ -1136,10 +1146,10 @@ footer .row{align-items:flex-start;flex-direction:column}
 <section id="recommendation">
 <div class="wrap filmPanel">
 <div class="takeaway">
-<h2>Give all four players<em>a reason to fight.</em></h2>
-<p>I think Epic Games should launch each season with several bosses like Midas. Give each one a signature prize for one player and a vault full of gear for the team.</p>
+<h2>More bosses<em>like Midas.</em></h2>
+<p>I’d have Epic Games launch each season with several bosses who each offer a signature item and a vault full of gear.</p>
 <p>I’d keep the crossovers, too. If I beat Deadpool, I want his pistols.</p>
-<p class="payoff">And if my friend grabs them first, <strong>I still want that key.</strong></p>
+<p class="payoff">The vault gives the rest of my squad <strong>a reason to join the fight.</strong></p>
 </div>
 <div aria-hidden="true" class="rewardStage">
 <span class="prop base" style="left:10.677083333333334%;top:56.13496932515337%;width:78.64583333333333%;height:39.263803680981596%"><img loading="lazy" decoding="async" alt="" data-cols="4" data-rows="6" style="width:400%;height:600%" src="./cuts/base.webp?v=510792"></span><span class="prop card" style="left:47.135416666666664%;top:20.245398773006134%;width:46.09375%;height:50%"><img loading="lazy" decoding="async" alt="" data-cols="4" data-rows="6" style="width:400%;height:600%" src="./cuts/card.webp?v=516388"></span><span class="prop blade" style="left:10.416666666666666%;top:2.7607361963190185%;width:38.541666666666664%;height:63.80368098159509%"><img loading="lazy" decoding="async" alt="" data-cols="6" data-rows="4" style="width:600%;height:400%" src="./cuts/blade.webp?v=630182"></span>
@@ -1247,7 +1257,7 @@ footer .row{align-items:flex-start;flex-direction:column}
 <details><summary>Why exclude OG and Chapter 2 Remix?</summary>
 <p><a href="https://www.fortnite.com/news/fortnite-og-drop-back-into-battle-royale-chapter-1" target="_blank" rel="noopener">OG</a> revisited Chapter 1’s island. <a href="https://www.fortnite.com/news/fortnite-chapter-2-remix-run-it-back-with-snoop-eminem-ice-spice-and-juice-wrld-in-battle-royale" target="_blank" rel="noopener">Remix</a> brought back Chapter 2 locations and loot. Both are unusual by design. I made this exclusion after reviewing the data.</p>
 <p>Choose “All seasons” to include both in raw scores. The chapter comparisons always omit both. OG had no bosses. Remix scored 77.0 and had several crossover bosses offering both rewards. Including it changes the reward gap from +18.4 to +18.1 and the crossover gap from +12.4 to +10.7.</p>
-<p>Only the season range updates all three sections. Removing Midas in the first chart changes just that chart. The explorer’s roster and chapter controls apply to the explorer alone. The four-player example is my interpretation of the game design. These ratings do not distinguish solo players from teams or measure who picked up each reward.</p></details>
+<p>Only the season range updates all three sections. Removing Midas in the first chart changes just that chart. The explorer’s roster and chapter controls apply to the explorer alone.</p></details>
 <details><summary>What changes on day one?</summary>
 <p>Vibin’ had no launch boss, leaving 29 seasons. Nexus War had just one qualifying boss at launch, so it moved into the comparison group.</p>
 <p>Splashdown and Last Resort each launched with three qualifying bosses. Top Secret and Underground each had five. These four seasons averaged 77.6 against 61.6 for the other 25. None launched with exactly two, so the comparison can’t establish a minimum.</p>
@@ -1521,9 +1531,8 @@ function plotMain(key){
  $('removeMidas').textContent=omitMidas?'Restore Midas’ season':'Remove Midas’ season'
  $('removeMidas').classList.toggle('restore',omitMidas)
  const result=gap(hi,lo)
- const title=words(hi.length)
- $('rewardTitle').innerHTML=key==='split'?title[0].toUpperCase()+title.slice(1)+' seasons<br> stood out':rewards?'How many bosses<br> gave both?':'What if we count<br> every boss?'
- $('sampleStory').textContent=scope==='standard'?'Fortnite changes its map and gear each season. I looked at 43 seasons rated on Fortnite.GG. After setting aside two throwbacks, I compared the 30 with bosses.':'I compared '+count(available.length)+' with bosses in this selection, counting each distinct boss once per season.'
+ $('rewardTitle').innerHTML=key==='split'?'What about<br> the rewards?':rewards?'How many bosses<br> gave both?':'What if we count<br> every boss?'
+ $('sampleStory').textContent=scope==='standard'?'Did players rate seasons higher when several bosses offered both rewards? I checked 43 seasons on Fortnite.GG. After excluding two throwbacks, I compared the 30 with bosses.':'I compared '+count(available.length)+' with bosses in this selection, counting each distinct boss once per season.'
  $('gapReadout').innerHTML='Gap '+(omitMidas?'<span class="prior">'+signed(gap(...split(available,multiple)))+' → </span>':'')+'<strong>'+signed(result)+'</strong> pts'
  $('plotSub').textContent=count(rows.length)+(omitMidas?' · Removed from this chart only':' with bosses · Rating out of 100')
  const groups=(rewards?[0,1,2]:[1,2,3,4]).map(i=>[
@@ -1608,7 +1617,7 @@ function drawRankings(){
  $('rankTitle').innerHTML=few?'A much smaller<br> comparison':top===3?'All five made<br> the top ten':'The top four<br> had a guest'
  $('rankStory').innerHTML=few?
   'Only <strong>Underground</strong> and <strong>Last Resort</strong> had several bosses with both rewards in this selection. Peter Griffin was the only guest who offered both.':
-  'My first hunch was that crossover bosses like Marvel’s Deadpool were the big draw. In '+words(top)+' of these '+words(featured.length)+' seasons, a guest boss offered both rewards. Those seasons ranked <strong>first through '+(top===3?'third':'fourth')+'</strong> out of all '+all.length+'.'
+  'How did my Deadpool theory hold up? Seasons with a guest boss averaged <strong>'+fixed(crossoverGrid(all).difference)+' points higher</strong> than those with only Fortnite originals. The top '+words(top)+' out of '+all.length+' all had a guest who offered both rewards.'
  $('rankNote').textContent=few?'One season on either side is too little to tell what the character added.':
   'But Deadpool joined Top Secret in week seven. Midas and four other Fortnite originals offered both rewards from day one. The ratings can’t tell us how much the guest added.'
  $('rankCount').textContent='The '+words(featured.length)+' seasons'

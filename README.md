@@ -4,11 +4,11 @@
 
 **[Open the interactive story](https://n8butcher-debug.github.io/midas-effect/)** · [Explore the seasons](https://n8butcher-debug.github.io/midas-effect/#seasons) · [See the launch recommendation](https://n8butcher-debug.github.io/midas-effect/#recommendation)
 
-You and three friends beat Midas, a boss in Fortnite. One of you gets his gun. What do the other three get?
+**Do great bosses make better Fortnite seasons?** In Fortnite, you can fight powerful enemies called bosses. The rewards change from season to season.
 
-Midas also drops a keycard. It opens a vault full of gear the team can split. I wanted to know whether players rated seasons higher when several bosses offered both rewards.
+I thought seasons with famous guest bosses would score higher. Marvel’s Deadpool was in the highest-rated season on Fortnite.GG. So was Midas, a Fortnite original. Beat either boss and you got his signature weapon and a key to a vault full of gear.
 
-I compared 30 seasons with bosses using Fortnite.GG player ratings. In five, at least two bosses each offered a signature item or ability and access to a vault. Those five averaged **78.8 out of 100** against **60.4** for the other 25, an **18.4-point gap**.
+Did players give higher ratings to seasons where several bosses offered both rewards? I compared 30 seasons with bosses using Fortnite.GG player ratings. In five, at least two bosses each offered a signature item or ability and access to a vault. Those five averaged **78.8 out of 100** against **60.4** for the other 25, an **18.4-point gap**.
 
 ## Does one season explain it?
 
@@ -29,15 +29,15 @@ For each matched comparison I averaged the differences within groups, weighting 
 
 ## What about the crossovers?
 
-I originally thought guest bosses like Marvel’s Deadpool were the big draw. Across 30 seasons with bosses, the 16 with any crossover boss averaged 64.9 against 61.8 for the other 14. Among the seasons with only Fortnite originals, the two with multiple bosses offering both rewards still led the other 12 by 11.2 points.
+Across 30 seasons with bosses, the 16 with any crossover boss averaged 64.9 against 61.8 for the other 14. Among the seasons with only Fortnite originals, the two with multiple bosses offering both rewards still led the other 12 by 11.2 points.
 
 All five seasons with multiple bosses offering both rewards made the top ten. The three where a guest offered both ranked **first, second and third** out of 30. They averaged 83.8. But Deadpool joined Top Secret in week seven. Count only bosses present at launch and just one season, Underground, still meets both conditions.
 
 ## My advice to Epic Games
 
-Launch each season with several bosses like Midas. Give each one a signature prize for one player and a vault full of gear for the team. I’d keep the crossovers, too. If I beat Deadpool, I want his pistols. If my friend grabs them first, I still want that key.
+Launch each season with several bosses like Midas. Give each one a signature item and access to a vault full of gear. I’d keep the crossovers, too. If I beat Deadpool, I want his pistols.
 
-That’s my take on what makes a fight worth taking. Players rated whole seasons. The ratings can’t tell us whether sharing the gear made a team happier.
+That’s my design recommendation. Players rated whole seasons, so I can’t isolate how much the fights, the rewards or the characters contributed to their ratings.
 
 ## Reproduce the results
 
