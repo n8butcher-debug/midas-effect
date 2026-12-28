@@ -480,7 +480,7 @@ footer .row{align-items:flex-start;flex-direction:column}
 .rewardFork .origin{display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 17px;background:#09243b;color:white;border-radius:5px;width:fit-content;max-width:100%;margin:auto;font-size:1rem;line-height:1.2;font-weight:700}
 .rewardFork .origin svg{color:#ffda21;width:1.62em;height:1.35em}
 .rewardFork .routes{overflow:visible;display:block;width:100%;height:clamp(50px,5.8vw,86px)}
-.routes path{stroke-width:3;vector-effect:non-scaling-stroke}
+.routes path{stroke-width:clamp(2.8px,calc(6px - .23vw),5.5px)}
 .routes .stem{stroke:#527693}
 .routes .leftEdge{stroke:var(--edgeBlue)}
 .routes .rightEdge{stroke:var(--edgeGold)}
@@ -525,6 +525,88 @@ footer .row{align-items:flex-start;flex-direction:column}
 }
 
 
+/* One mark for each season in the fork, at the same scale in both arms. */
+.tally{width:95%;max-width:214px;height:10px;display:flex;justify-content:center;gap:1.5%;margin-top:5px;transform:skewX(-10deg)}
+.tally i{width:2.4%;border-radius:1px;background:var(--tone);opacity:.76}
+#gapControl{margin-top:15px;gap:8px}
+#gapReadout{font-weight:700;font-size:1rem;font-variant-numeric:tabular-nums}
+#gapReadout strong{color:var(--gold);font-size:1.18em}
+#gapReadout .prior{color:var(--muted);font-weight:400}
+#removeMidas{display:flex;align-items:center;gap:8px;padding:9px 13px;font:700 .91rem Inter,Arial,sans-serif;color:var(--aqua);min-height:42px;border:1px solid #84e6fc73;border-radius:5px}
+#removeMidas:before{content:'−';font-size:1.25em;line-height:1}
+#removeMidas.restore:before{content:'+'}
+#removeMidas:hover,#removeMidas:focus-visible{color:#051833;background:#8eeaff}
+#plotSub{line-height:1.4}
+#models .plotFoot{margin-top:12px;flex-wrap:wrap}
+#models .textButton{font-size:.94rem;min-height:30px}
+#chapters .checkHead{margin-top:26px;flex-wrap:wrap}
+
+
+.bell .sample{display:block;font-size:.8rem;line-height:1.5;white-space:nowrap;color:var(--muted)}
+.bell .sample span:first-child,.line .lo span{color:var(--aqua)}
+.bell .sample span:last-child,.line .hi span{color:var(--gold)}
+.bell .line i span{position:absolute;left:50%;transform:translateX(-50%);top:17px;font:700 .78rem/1.15 Inter;letter-spacing:-.025em;opacity:var(--readout,1);text-shadow:0 1px 4px #020818}
+.bell .line i.hi span{top:auto;bottom:17px}
+#chapters .miniCaption{margin-top:8px}
+
+.crossGrid{table-layout:fixed;width:100%;border-spacing:9px;color:white}
+.crossGrid caption{text-align:center;padding:2px 0 4px;font-weight:700;font-size:.99rem}
+.crossGrid th{font-size:.93rem;line-height:1.25}
+.crossGrid th[scope=row]{width:30%;text-align:left;font-weight:400;overflow-wrap:break-word}
+.crossGrid thead td{width:28%}
+.crossGrid td{padding:0}
+.combo{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:102px;background:linear-gradient(0deg,#091728b3,#0b3a54d9);border-radius:4px;border-top:2px solid var(--aqua);opacity:var(--growth,1);transform:translateY(calc(12px - 12px * var(--growth,1)))}
+.combo .value{font-size:2.25rem;color:var(--aqua)}
+.combo .small{margin-top:6px}
+.crossGrid td:last-child .combo{background:linear-gradient(0deg,#261b09b3,#4d3a0ada);border-color:var(--gold)}
+.crossGrid td:last-child .value{color:var(--gold)}
+.crossGrid .combo:hover{box-shadow:0 0 0 1px #ccdfff}
+.gridFoot{font-size:.82rem;color:var(--muted);text-align:center;margin-top:6px;text-wrap:balance}
+.match.overall button .num{color:white}
+.match.overall .diff .num{color:var(--gold)}
+
+@media(max-width:1100px){
+
+
+ .crossGrid{border-spacing:6px}
+ .crossGrid th{font-size:.83rem}
+ .crossGrid caption{font-size:.95rem}
+ .combo{min-height:91px}
+ .combo .value{font-size:2rem}
+}
+@media(max-width:760px){
+ #chapters .checkHead{margin-top:18px}
+ #matching{width:100%}
+ #matching button{flex:1}
+
+  .bell .sample{font-size:.76rem}
+ .crossGrid th{font-size:.9rem}
+ .crossGrid thead td{width:29%}
+ .crossGrid .small{font-size:.8rem}
+ .crossGrid th[scope=row]{font-size:.84rem}
+}
+@media(max-width:495px){
+ #gapReadout{font-size:.9rem}
+ #gapReadout strong{font-size:1.1em}
+ #gapReadout .prior{display:none}
+ #removeMidas{font-size:.8rem;padding:8px 9px;gap:5px}
+
+ #models .plotFoot{font-size:.76rem}
+ #models .textButton{font-size:.83rem}
+ .combo{min-height:82px}
+ .combo .value{font-size:1.81rem}
+ .crossGrid .small{font-size:.73rem}
+ .crossGrid th[scope=row]{font-size:.8rem}
+ .gridFoot{font-size:.78rem}
+}
+@media(max-width:368px){
+ .crossGrid{border-spacing:4px}
+ .crossGrid th[scope=row]{font-size:.72rem}
+ #removeMidas{padding-inline:6px;font-size:.75rem}
+ #gapReadout{font-size:.8rem}
+ #matching button{padding-inline:4px}
+}
+
 .film{
  --ink:#061328;--paper:#f4f8ff;--acid:#ffdc36;
  --aqua:#84e6fc;--gold:var(--acid);background:#030a16;color:var(--paper);
@@ -565,7 +647,7 @@ footer .row{align-items:flex-start;flex-direction:column}
 #filmTitle .unlock{gap:13px;text-decoration:none}
 #filmTitle .unlock span{height:48px;width:48px;border-radius:50%;display:grid;place-items:center;color:#091425;background:var(--gold);font:400 25px Inter}
 #filmTitle a:hover,#filmResult a:hover{color:var(--acid)}
-#filmResult strong{font-size:clamp(6.5rem,13vw,14rem);color:var(--acid);line-height:1.08;text-shadow:0 4px 26px #0009}
+#filmResult strong{font-size:clamp(3.6rem,6.8vw,7.8rem);color:var(--acid);line-height:1;text-shadow:0 4px 26px #0009}
 #filmResult p{max-width:min(38%,400px);text-wrap:pretty}
 #filmResult a{pointer-events:all;margin-top:12px}
 
@@ -606,7 +688,7 @@ footer .row{align-items:flex-start;flex-direction:column}
  #filmTitle p,#filmResult p{margin-top:16px;font-size:clamp(1rem,2.4svh,1.45rem);max-width:min(460px,94%)}
  #filmTitle .filmActions{margin-top:20px;gap:26px}
  #filmResult{background:linear-gradient(0deg,#040915 4%,transparent 60%);margin-inline:-7%;padding-inline:7%}
- #filmResult strong{font-size:20vw}
+ #filmResult strong{font-size:min(13.6vw,8.6svh)}
 }
 @media(max-width:680px){
  .film .head{min-height:62px;gap:14px}
@@ -648,7 +730,7 @@ footer .row{align-items:flex-start;flex-direction:column}
 .film #chapters .bell:not(.axisRow){min-height:64px}
 .film #chapters .line{background:repeating-linear-gradient(90deg,#94c2d966 0 1px,transparent 1px 25%);border-right-color:#94c2d966}
 .film #findings .wrap{margin-bottom:10svh}
-.film #crossovers .wrap{margin-bottom:20svh}
+.film #crossovers .wrap{margin-bottom:14svh}
 .film #crossovers .reveal{background:#03172a82;border-color:#77d8fc42}
 .film #seasons .wrap{margin-bottom:16svh}
 .film #seasons .seasonFocus{background:#03172abf}
@@ -662,7 +744,7 @@ footer .row{align-items:flex-start;flex-direction:column}
 .film #recommendation .takeaway h2{line-height:1.03}
 .film:not(.still) #recommendation .takeaway em{opacity:var(--second,1);transform:translateY(calc((1 - var(--second,1))*15px))}
 .film .filmPanel{--reveal:1;transform:none}
-.film .takeaway,.film .story,.film .checkInfo,.film #versus,.film #crossStory,.film #crossNote{transform:translateY(calc((1 - var(--text,1))*35px));opacity:var(--text,1)}
+.film .takeaway,.film .story,.film .checkInfo,.film #allVersus,.film #gridStory,.film #gridNote,.film #arrivalTitle,.film #arrivalStory,.film #versus,.film #crossStory,.film #crossNote{transform:translateY(calc((1 - var(--text,1))*35px));opacity:var(--text,1)}
 .film #explorerPanel{scroll-margin-top:84px}
 .film .fill{transform-origin:left}
 .film .fill{transform:scaleX(var(--growth,1))}
@@ -809,6 +891,77 @@ footer .row{align-items:flex-start;flex-direction:column}
 @keyframes turnDial{from{transform:rotate(12deg)}to{transform:rotate(-12deg)}}
 @keyframes casePulse{0%,100%{opacity:.06}50%{opacity:.94}}
 @keyframes corePulse{0%,100%{opacity:.07}50%{opacity:.72}}
+
+#jump{display:none}
+@media(max-width:1000px){
+ .film .head{justify-content:space-between}
+ .film .head .brand{margin-right:0}
+ #jump{display:inline-flex;align-items:center;gap:12px;font:700 .85rem Inter,sans-serif;min-height:44px}
+ #jump:after{content:"";width:6px;height:6px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+ #jump[aria-expanded=true]{color:var(--gold)}
+ #jump[aria-expanded=true]:after{transform:rotate(225deg) translate(-2px,-1px)}
+ .film .head nav.expanded{display:flex;flex-direction:column;gap:0;align-items:stretch;text-align:center;top:100%;width:min(88vw,330px);background:#06162bf7;border:1px solid #5481a4;border-radius:6px;box-shadow:0 16px 44px #02091a8f}
+ .film .head nav a+a{border-top:1px solid #83aece33}
+ .film .head nav.expanded{max-height:calc(100dvh - 76px);overflow:auto}
+}
+.film #chapters .checkBody{margin-top:clamp(22px,2.6vw,38px)}
+.film #chapters .bell:not(.axisRow){min-height:75px}
+.film #chapters .checkInfo .small{line-height:1.5}
+.film .bell .line i span{font-size:.82rem}
+.film #chapters .line i{width:15px;height:15px}
+.film #chapters .axisRow{margin-top:3px}
+@media(max-width:760px){
+ .film #chapters .bell:not(.axisRow){min-height:65px}
+ .film .bell .line i span{font-size:.74rem}
+ .film #chapters .line i{width:12px;height:12px}
+ .film #chapters .line i.lo span{top:14px}
+ .film #chapters .line i.hi span{bottom:14px}
+ .film #chapters .checkBody{margin-top:22px}
+}
+
+/* The guest comparison moves from a full season to day one. */
+.film:not(.still) .stillContext{display:none}
+.film .story strong,#arrivalStory strong{color:var(--gold)}
+#arrival{margin-top:clamp(64px,12svh,140px);border-top:1px solid var(--line);padding-top:clamp(36px,4.5vw,72px)}
+#arrivalTitle{font-size:clamp(1.9rem,3.6vw,3.45rem);text-wrap:balance}
+#arrivalStory,#counterexample{max-width:68ch;line-height:1.5;font-size:1.04rem;margin-top:16px;color:#d8e9f7;text-wrap:pretty}
+#counterexample strong{color:white}
+#timing{display:grid;grid-template-columns:repeat(3,1fr);margin-top:31px;gap:clamp(12px,1.6vw,24px);width:100%}
+#timing button{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:2px 8px;min-width:0;border-bottom:3px solid #8cb7d24f;padding:12px 5% 14px;position:relative;color:#d0e3f6;opacity:var(--growth,1);transform:translateY(calc(15px - var(--growth,1)*15px))}
+#timing button:hover{background-color:#99eaff0d}
+#timing button[aria-pressed=true]{color:white;background:linear-gradient(#ffe03b00,#ffd5291a);border-color:var(--gold)}
+#timing button[aria-pressed=true]:after{content:'';position:absolute;width:0;height:0;left:50%;bottom:-11px;transform:translateX(-50%);border:9px solid transparent;border-top-color:var(--gold);border-bottom:none}
+#timing span{font:700 1.25rem/1.12 Barlow,sans-serif;text-transform:uppercase}
+#timing b{grid-column:2;grid-row:1/3;font-size:clamp(1.85rem,3vw,3rem);padding-right:3px}
+#timing b:after{content:" pts";font:700 .44em/1 Barlow;letter-spacing:0}
+#timing small{font:400 .88rem/1.45 Inter;color:var(--muted)}
+#timing [aria-pressed=true] b{color:var(--gold)}
+.film #rosterCheck{margin-top:17px;border:0;padding:20px 2% 14px 0;background:none}
+#versus .match{justify-content:start;gap:clamp(40px,5vw,78px)}
+#allCross{margin-top:clamp(24px,3.5vw,54px)}
+#gridNote{margin-top:10px;color:var(--muted)}
+#gridNote,#gridStory{font-size:1rem;line-height:1.5}
+@media(max-width:1050px){
+ #timing span{font-size:1.04rem}
+ #timing small{font-size:.82rem}
+}
+@media(max-width:760px){
+ #arrival{margin-top:8svh}
+ #arrivalStory,#counterexample,#gridNote,#gridStory{font-size:.95rem}
+ #timing{gap:5px;margin-top:20px}
+ #timing button{padding:8px 2px 11px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:5px}
+ #timing span{font-size:1rem;display:flex;align-items:center;min-height:2.24em;text-wrap:balance}
+ #timing b{font-size:clamp(1.76rem,7.5vw,2.1rem)}
+ #timing small{font-size:.75rem;text-wrap:balance}
+ .film #rosterCheck{padding:10px 4% 10px 1%;margin-top:16px}
+ #versus .match{gap:0;justify-content:space-around}
+}
+@media(max-width:380px){#timing small{font-size:.67rem}#timing span{font-size:.94rem}}
+@media(max-height:540px) and (min-aspect-ratio:1/1){
+ #filmResult strong{font-size:10svh}
+ #filmResult p{max-width:50%;font-size:.89rem;margin-top:13px}
+ #filmResult a{margin-top:4px}
+}
 </style>
 </head>
 <body class="film" id="top">
@@ -825,7 +978,8 @@ footer .row{align-items:flex-start;flex-direction:column}
 <a href="#findings" class="skip">Skip to results</a>
 <header><div id="filmLine"></div><div class="wrap head">
 <a class="brand" href="#top" aria-label="The Midas Effect"><svg><use href="#card"/></svg><span>The Midas Effect</span></a>
-<nav aria-label="Main"><a href="#findings">Rewards</a><a href="#crossovers">Crossovers</a><a href="#seasons">Seasons</a><a href="#recommendation">For Epic</a></nav>
+<button id="jump" aria-controls="sections" aria-expanded="false">Jump to</button>
+<nav id="sections" aria-label="Main"><a href="#findings">Rewards</a><a href="#chapters">Comparisons</a><a href="#crossovers">Crossovers</a><a href="#seasons">Seasons</a><a href="#recommendation">For Epic</a></nav>
 <button id="motionSwitch" aria-pressed="true">Motion on</button>
 </div></header>
 <main>
@@ -839,9 +993,9 @@ footer .row{align-items:flex-start;flex-direction:column}
 <div class="filmActions"><a class="unlock" href="#reveal"><span aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6.5" y="2.5" width="15" height="23" rx="7.5"/><path d="M14 8v4"/></svg></span> Scroll to unlock</a><a href="#findings">Skip to charts</a></div>
 </div>
 <div id="filmResult">
-<strong>+18.4</strong>
-<p>rating points on average for the five seasons with multiple bosses offering a Mythic and vault access, compared with the other 25 seasons with bosses.</p>
-<a href="#findings">See the evidence</a>
+<strong>Deadpool or<br>the loot?</strong>
+<p>My bet was on crossover bosses. But Deadpool dropped his Mythic Hand Cannons and a vault keycard. Midas offered the same deal with his Drum Gun.</p>
+<a href="#findings">Compare 43 seasons</a>
 </div>
 </div>
 </div>
@@ -852,26 +1006,32 @@ footer .row{align-items:flex-start;flex-direction:column}
 <div class="wrap filmPanel">
 <div class="split intro">
 <div class="story">
-<h2>A Mythic and <br>a vault key</h2>
-<p>Midas dropped his Drum Gun and a keycard to the Agency vault. I counted how many distinct bosses offered that combination each season.</p>
+<h2 id="rewardTitle">Five seasons<br> stood out</h2>
+<p class="stillContext">My bet was on crossover bosses like Deadpool. But he and Midas both dropped a Mythic and a vault keycard.</p>
+<p id="sampleStory"></p>
 <p id="mainInsight" aria-live="polite"></p>
-<p class="aside">Players rated whole seasons. Their scores can’t tell us how much the fights contributed.</p>
+<p class="aside">Players rated whole seasons. We can’t tell how much of the gap came from the fights, the map or other changes.</p>
 </div>
 <div class="mainPlot" id="models">
 <div class="row plotHead"><h3>Average rating</h3><label class="selectWrap"><select id="gapRange" aria-label="Seasons for the reward comparison"></select></label></div>
-<div class="segments" id="mode" role="group" aria-label="Boss measure"><button data-v="split">The split</button><button data-v="reward">By reward count</button><button data-v="any">All bosses</button></div>
+<div class="segments" id="mode" role="group" aria-label="Boss measure"><button data-v="split">Two groups</button><button data-v="reward">By reward count</button><button data-v="any">Boss count</button></div>
 <div id="barsMain" class="barplot"></div>
-<div class="plotFoot" id="plotSub"></div>
+<div id="gapControl" class="row">
+<span id="gapReadout" aria-live="polite"></span>
+<button id="removeMidas" aria-controls="barsMain mainInsight gapReadout" type="button">Remove Midas’ season</button>
+</div>
+<div class="plotFoot row"><span id="plotSub"></span><button class="textButton" data-method>How I counted</button></div>
 </div>
 </div>
 <div class="check" id="chapters">
+<h3 id="testTitle">Was it just Chapter 2?</h3>
 <div class="row checkHead">
-<h3>Does the gap hold within chapters?</h3>
+<div class="segments" id="matching" role="group" aria-label="Compare seasons with the same chapter or total number of bosses"><button data-v="chapter">Same chapter</button><button data-v="size">Same boss count</button></div>
 <label class="selectWrap"><select id="test" aria-label="Choose a comparison">
 <option value="default">Full season</option><option value="launch">Launch rosters only</option>
 <option value="midas">Exclude Midas’ season</option>
 <option value="copies">Count Highcard locations</option><option value="garage">Count boss garages</option>
-<option value="any">Require only one boss with both</option>
+<option value="any">Require just one with both</option>
 </select></label></div>
 <div class="checkBody">
 <div id="dumbbells" class="dumbbells"></div>
@@ -883,29 +1043,43 @@ footer .row{align-items:flex-start;flex-direction:column}
 </section>
 <section class="dark" id="crossovers">
 <div class="wrap filmPanel">
-<div class="row typeHead"><h2>Do crossovers help?</h2>
+<div class="row typeHead"><h2>What about crossovers?</h2>
 <label class="selectWrap"><select id="typeRange" aria-label="Seasons for boss types"></select></label></div>
-<div class="row crossTools">
-<p>Each season below had at least two bosses with both rewards. Gold marks seasons where a crossover boss offered both.</p>
-<div id="timing" class="segments" role="group" aria-label="Crossover comparison"><button data-v="full">Full season</button><button data-v="guests">Guests at launch</button><button data-v="launch">Launch only</button></div>
-</div>
-<div class="reveal">
+<div class="reveal" id="allCross">
 <div class="revealText" aria-live="polite">
-<div id="versus"></div>
-<p id="crossStory"></p><p id="crossNote"></p>
+<div id="allVersus"></div>
+<p id="gridStory"></p>
+<p id="gridNote"></p>
 </div>
-<div><div id="ipSeasons" aria-label="Seasons ranked by Fortnite.GG rating"></div><label id="fictionChoice" class="compareCheck" hidden><input id="fiction" type="checkbox">Fictional guests only</label></div>
+<div id="allSeasons"></div>
 </div>
 <details class="typePlot"><summary>Compare all boss types</summary>
 <div class="split">
 <div><p id="typeSub"></p><button data-grouping class="textButton">How seasons are grouped</button></div>
 <div class="barplot" id="types"></div>
 </div></details>
+<div id="arrival">
+<h3 id="arrivalTitle">Then I checked who was there on day one.</h3>
+<p id="arrivalStory"></p>
+<div id="timing" role="group" aria-label="Rating gap for seasons with a crossover boss offering both rewards">
+<button data-v="full"><span>Full season</span><b class="num"></b><small></small></button>
+<button data-v="guests"><span>Day-one guests</span><b class="num"></b><small></small></button>
+<button data-v="launch"><span>Day-one rosters</span><b class="num"></b><small></small></button>
+</div>
+<div class="reveal" id="rosterCheck">
+<div class="revealText" aria-live="polite">
+<div id="versus"></div>
+<p id="crossStory"></p><p id="crossNote"></p>
+</div>
+<div><div id="ipSeasons"></div><label id="fictionChoice" class="compareCheck" hidden><input id="fiction" type="checkbox">Fictional guests only</label></div>
+</div>
+</div>
 </div>
 </section>
 <section id="seasons" class="light">
 <div class="wrap filmPanel">
 <div class="row browseTop"><h2>Season explorer</h2><button class="outline" id="exportView"><svg><use href="#download"/></svg>Download CSV</button></div>
+<p id="counterexample"></p>
 <div id="explorerPanel">
 <div class="row explorerTools">
 <div class="explorerFilters">
@@ -926,9 +1100,9 @@ footer .row{align-items:flex-start;flex-direction:column}
 <div class="wrap filmPanel">
 <div class="takeaway">
 <h2>Multiple bosses.<em>Both rewards.</em></h2>
-<p>Epic should launch each season with <strong>multiple bosses</strong> who each drop a Mythic and unlock a vault.</p>
-<p class="recEvidence">Two seasons launched with three such bosses and two with five. Those four averaged <strong>16.0 points higher</strong> than the other 25 with bosses on day one.</p>
-<p>I’d prioritize the rewards over a big crossover. Only one of those four seasons featured a guest who offered both on day one.</p>
+<p>Epic should launch with <strong>multiple bosses</strong> who each drop a Mythic and unlock a vault.</p>
+<p class="recEvidence">Four seasons launched that way. They averaged <strong>16.0 points higher</strong> than the other 25 with bosses on day one. Among the ten launches I could match by boss count, the gap was <strong>7.1 points</strong>.</p>
+<p>Only one of the four featured a crossover boss with both rewards at launch. I’d prioritize the loot over a big name.</p>
 </div>
 <div aria-hidden="true" class="rewardStage">
 <span class="prop base" style="left:10.677083333333334%;top:56.13496932515337%;width:78.64583333333333%;height:39.263803680981596%"><img loading="lazy" decoding="async" alt="" data-cols="4" data-rows="6" style="width:400%;height:600%" src="../cuts/base.webp?v=510792"></span><span class="prop card" style="left:47.135416666666664%;top:20.245398773006134%;width:46.09375%;height:50%"><img loading="lazy" decoding="async" alt="" data-cols="4" data-rows="6" style="width:400%;height:600%" src="../cuts/card.webp?v=516388"></span><span class="prop blade" style="left:10.416666666666666%;top:2.7607361963190185%;width:38.541666666666664%;height:63.80368098159509%"><img loading="lazy" decoding="async" alt="" data-cols="6" data-rows="4" style="width:600%;height:400%" src="../cuts/blade.webp?v=630182"></span>
@@ -939,25 +1113,29 @@ footer .row{align-items:flex-start;flex-direction:column}
 
 </main>
 <footer><div class="wrap"><div class="row"><a class="brand" href="#top"><svg><use href="#card"/></svg><span>The Midas Effect</span></a>
-<a href="https://fortnite.gg/rankings/seasons?sort=date" target="_blank" rel="noopener">Fortnite.GG ratings</a></div>
+<a href="https://github.com/n8butcher-debug/midas-effect#reproduce-the-results" target="_blank" rel="noopener">Data &amp; code on GitHub</a><a href="https://fortnite.gg/rankings/seasons?sort=date" target="_blank" rel="noopener">Fortnite.GG ratings</a></div>
 <p>Independent fan analysis by Nathan Butcher · Ratings frozen December 26, 2026. The live rankings can change.</p>
 <p>Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.</p>
 </div></footer>
 <dialog id="modal" aria-labelledby="dialogTitle"><div class="modalHead"><h3 id="dialogTitle"></h3><button id="close" aria-label="Close">×</button></div><div id="dialogBody"></div></dialog>
 <template id="method">
-<div class="methodLinks"><button class="outline" data-csv><svg><use href="#download"/></svg>Full CSV</button><button class="textButton" data-all>Season sources</button></div>
+<div class="methodLinks"><button class="outline" data-csv><svg><use href="#download"/></svg>Full CSV</button><button class="textButton" data-all>Season sources</button><a href="https://github.com/n8butcher-debug/midas-effect#reproduce-the-results" target="_blank" rel="noopener">Analysis code</a></div>
 <details open><summary>What the ratings measure</summary>
 <p>Each completed season counts once. I used the <a target="_blank" rel="noopener" href="https://fortnite.gg/rankings/seasons?sort=date">Fortnite.GG community rating</a> out of 100 on December 26, 2026. Players choose to vote and rate whole seasons. An 82 doesn’t mean 82% of players were satisfied.</p>
 <p>Of 43 finished seasons, 31 had named bosses. OG had none. Setting aside Chapter 2 Remix leaves 30. The five seasons with at least two bosses offering both rewards averaged 78.8. The other 25 averaged 60.4. Their average shares of votes in the two positive categories were about 76.5% and 53.7%, using rounded vote counts.</p>
-<p>Excluding Top Secret, the four remaining seasons with multiple qualifying bosses averaged 76.0 points. The gap fell to 15.6 points. The full CSV also includes Infinite, still in progress at the time.</p></details>
+<p>I repeated the comparison 30 times, leaving out a different season each time. The gap ranged from 15.6 points without Top Secret to 20.7 without Last Resort. This range measures how much a single season matters. The full CSV also includes Infinite, still in progress at the time.</p></details>
 <details><summary>Why exclude OG and Chapter 2 Remix?</summary>
 <p><a href="https://www.fortnite.com/news/fortnite-og-drop-back-into-battle-royale-chapter-1" target="_blank" rel="noopener">OG</a> revisited Chapter 1’s island. <a href="https://www.fortnite.com/news/fortnite-chapter-2-remix-run-it-back-with-snoop-eminem-ice-spice-and-juice-wrld-in-battle-royale" target="_blank" rel="noopener">Remix</a> brought back Chapter 2 locations and loot. Both are unusual by design. I made this exclusion after reviewing the data.</p>
 <p>Choose “All seasons” to include both in raw scores. The chapter comparisons always omit both. OG had no bosses. Remix scored 77.0 and had several crossover bosses offering both rewards. Including it changes the reward gap from +18.4 to +18.1 and the crossover gap from +12.4 to +10.7.</p>
-<p>Only the season range updates all three sections. The explorer’s roster and chapter controls apply to the explorer alone. The opening result and final recommendation use fixed samples.</p></details>
+<p>Only the season range updates all three sections. Removing Midas in the first chart changes just that chart. The explorer’s roster and chapter controls apply to the explorer alone. The final recommendation uses the original samples.</p></details>
 <details><summary>What changes on day one?</summary>
 <p>Vibin’ had no launch boss, leaving 29 seasons. Nexus War had just one qualifying boss at launch, so it moved into the comparison group.</p>
 <p>Splashdown and Last Resort each launched with three qualifying bosses. Top Secret and Underground each had five. These four seasons averaged 77.6 against 61.6 for the other 25. None launched with exactly two, so the comparison can’t establish a minimum.</p>
 <p>Restricting the comparison to seasons with at least three bosses of any kind at launch leaves four versus eight. The gap is 13.3 points.</p></details>
+<details><summary>Could it just be more bosses?</summary>
+<p>I grouped seasons by the total number of bosses, then compared 2+ with both rewards against 0 or 1 within each group. Only groups with three or four bosses had seasons on both sides.</p>
+<p>Over the full season, the gaps were +13.4 for three bosses and +16.7 for four. The weighted gap was +15.4 across 15 seasons. At launch those gaps were +9.5 and +4.5, or +7.1 across 10 seasons. Only Splashdown and Last Resort represented the 2+ group in that launch comparison. Of 24 ways to reassign the labels within those roster sizes, five produced a gap at least as large in absolute value.</p>
+<p>Both five-boss launches offered multiple bosses with both rewards, so neither had a comparison. Matching on chapter and boss count together leaves no launch comparisons at all. These checks address one factor at a time.</p></details>
 <details><summary>Which bosses count?</summary>
 <p>Defeating the same named NPC must award a signature Mythic item or ability and access to a loot vault through a keycard or medallion. Each distinct boss counts once, even if it appears in multiple locations. Full rosters include midseason additions and replacements.</p>
 <p>I excluded guards, service NPCs, optional duels, player transformations, separate modes and one-off events. Open any season for its roster, coding notes and sources.</p>
@@ -965,7 +1143,7 @@ footer .row{align-items:flex-start;flex-direction:column}
 <details><summary>How I compared chapters</summary>
 <p>Within each chapter, compare seasons with two or more qualifying bosses against seasons with zero or one. Only Chapters 2, 4 and 5 have both groups. That leaves 15 seasons. The weighted average gap is +19.4 points.</p>
 <p>In the explorer, a season’s chapter difference is its score minus the mean for all selected seasons in its chapter. The two throwbacks are excluded.</p>
-<p>Weights for the combined chapter comparison are <i>a × b / (a + b)</i>, where a and b are the two group sizes. This gives the same estimate as a regression with chapter fixed effects. Dropping Chapter 2 leaves only two high-reward seasons and a +13.5 point adjusted gap.</p>
+<p>Weights for the chapter and boss count comparisons are <i>a × b / (a + b)</i>, where a and b are the two group sizes. Each comparison is equivalent to a regression with a separate intercept for each chapter or roster size, respectively. Dropping Chapter 2 leaves only two high-reward seasons and a +13.5 point adjusted gap.</p>
 <p>With chapter averages removed, the correlation between ratings and total bosses is +0.17. For bosses with both rewards it’s +0.54. Neither establishes cause.</p></details>
 
 <details><summary>How uncertain is the result?</summary>
@@ -973,8 +1151,8 @@ footer .row{align-items:flex-start;flex-direction:column}
 <p>This is exploratory. I tried multiple definitions after seeing the scores. The calculation assumes seasons within chapters could exchange labels under the null. Release order, nostalgia, map changes and weapon balance could all affect ratings.</p>
 <p>In a separate check across all 43 seasons, adding a Chapter 1 indicator increased the average prediction error from 7.99 to 8.50 points once I included boss presence and multiple qualifying bosses. I held out one season at a time.</p></details>
 <details><summary>What counts as a crossover?</summary>
-<p>For the full-season comparison, a crossover boss must offer both rewards in a season with at least two qualifying bosses. The comparison group has no such guest. A guest can be a fictional character or a celebrity. Without Remix, all three qualifying crossover seasons feature fictional characters.</p>
-<p>“Guests at launch” keeps the same seasons and checks which guests were there on day one. “Launch only” also requires two qualifying bosses on day one. The ratings always cover the entire season. Only Chapter 2 has both groups under the full-season rule. At launch, only Underground had a qualifying guest among the four eligible seasons. No chapter had both groups.</p>
+<p>The first crossover chart includes every season with a boss in the selected range and counts guests regardless of what they dropped. The two columns count all bosses offering both rewards. In the timing chart, a guest must offer both in a season with at least two qualifying bosses. The comparison group has no such guest. A guest can be a fictional character or a celebrity. Without Remix, all three qualifying crossover seasons feature fictional characters.</p>
+<p>“Day-one guests” keeps the same seasons and checks which guests were there on day one. “Day-one rosters” also requires two qualifying bosses on day one. The ratings always cover the entire season. Only Chapter 2 has both groups under the full-season rule. At launch, only Underground had a qualifying guest among the four eligible seasons. No chapter had both groups.</p>
 <p>In the wider boss-type chart, seasons with a crossover that offers both rewards come first, then other seasons with crossovers, then seasons with only Fortnite originals. In MEGA, Vader dropped a lightsaber and Highcard had the vault key, so it falls under other crossovers.</p></details>
 </template>
 <script>const raw = [{"id":"11","c":1,"n":"C1S1","title":"Season 1","score":0,"rating":66.28,"rank":26,"v":[46400,10000,20800,4000,17300],"reason":"This season predates the boss keycard system.","urls":["https://progameguides.com/fortnite/fortnite-how-to-open-vaults/"],"ip":null,"ikey":false,"boss":{"names":[],"guest":[],"both":[],"launch":[],"note":"This season preceded the named boss system. Limited modes and player transformations are excluded.","urls":["https://www.dexerto.com/fortnite/how-to-defeat-meowscles-and-get-mythic-peow-peow-rifle-in-fortnite-1338437/","https://www.fortnite.com/news/fortnite-og-drop-back-into-battle-royale-chapter-1"]}},{"id":"12","c":1,"n":"C1S2","title":"Season 2","score":0,"rating":73.67,"rank":11,"v":[46100,15300,18500,3200,8700],"reason":"This season predates the boss keycard system.","urls":["https://progameguides.com/fortnite/fortnite-how-to-open-vaults/"],"ip":null,"ikey":false,"boss":{"names":[],"guest":[],"both":[],"launch":[],"note":"This season preceded the named boss system. Limited modes and player transformations are excluded.","urls":["https://www.dexerto.com/fortnite/how-to-defeat-meowscles-and-get-mythic-peow-peow-rifle-in-fortnite-1338437/","https://www.fortnite.com/news/fortnite-og-drop-back-into-battle-royale-chapter-1"]}},{"id":"13","c":1,"n":"C1S3","title":"Season 3","score":0,"rating":73.32,"rank":12,"v":[41400,16700,17700,3000,7900],"reason":"This season predates the boss keycard system.","urls":["https://progameguides.com/fortnite/fortnite-how-to-open-vaults/"],"ip":null,"ikey":false,"boss":{"names":[],"guest":[],"both":[],"launch":[],"note":"This season preceded the named boss system. Limited modes and player transformations are excluded.","urls":["https://www.dexerto.com/fortnite/how-to-defeat-meowscles-and-get-mythic-peow-peow-rifle-in-fortnite-1338437/","https://www.fortnite.com/news/fortnite-og-drop-back-into-battle-royale-chapter-1"]}},{"id":"14","c":1,"n":"C1S4","title":"Season 4","score":0,"rating":75.56,"rank":10,"v":[49200,18100,16900,2900,8100],"reason":"This season predates the boss keycard system.","urls":["https://progameguides.com/fortnite/fortnite-how-to-open-vaults/"],"ip":null,"ikey":false,"boss":{"names":[],"guest":[],"both":[],"launch":[],"note":"This season preceded the named boss system. Limited modes and player transformations are excluded.","urls":["https://www.dexerto.com/fortnite/how-to-defeat-meowscles-and-get-mythic-peow-peow-rifle-in-fortnite-1338437/","https://www.fortnite.com/news/fortnite-og-drop-back-into-battle-royale-chapter-1"]}},{"id":"15","c":1,"n":"C1S5","title":"Worlds Collide","score":0,"rating":79.04,"rank":4,"v":[71600,23900,16700,2300,10000],"reason":"This season predates the boss keycard system.","urls":["https://progameguides.com/fortnite/fortnite-how-to-open-vaults/"],"ip":null,"ikey":false,"boss":{"names":[],"guest":[],"both":[],"launch":[],"note":"This season preceded the named boss system. Limited modes and player transformations are excluded.","urls":["https://www.dexerto.com/fortnite/how-to-defeat-meowscles-and-get-mythic-peow-peow-rifle-in-fortnite-1338437/","https://www.fortnite.com/news/fortnite-og-drop-back-into-battle-royale-chapter-1"]}},{"id":"16","c":1,"n":"C1S6","title":"Darkness Rises","score":0,"rating":71.7,"rank":15,"v":[35000,19900,17800,3300,7200],"reason":"This season predates the boss keycard system.","urls":["https://progameguides.com/fortnite/fortnite-how-to-open-vaults/"],"ip":null,"ikey":false,"boss":{"names":[],"guest":[],"both":[],"launch":[],"note":"This season preceded the named boss system. Limited modes and player transformations are excluded.","urls":["https://www.dexerto.com/fortnite/how-to-defeat-meowscles-and-get-mythic-peow-peow-rifle-in-fortnite-1338437/","https://www.fortnite.com/news/fortnite-og-drop-back-into-battle-royale-chapter-1"]}},{"id":"17","c":1,"n":"C1S7","title":"You Better Watch Out","score":0,"rating":78.69,"rank":5,"v":[61100,22300,15200,2700,8100],"reason":"This season predates the boss keycard system.","urls":["https://progameguides.com/fortnite/fortnite-how-to-open-vaults/"],"ip":null,"ikey":false,"boss":{"names":[],"guest":[],"both":[],"launch":[],"note":"This season preceded the named boss system. Limited modes and player transformations are excluded.","urls":["https://www.dexerto.com/fortnite/how-to-defeat-meowscles-and-get-mythic-peow-peow-rifle-in-fortnite-1338437/","https://www.fortnite.com/news/fortnite-og-drop-back-into-battle-royale-chapter-1"]}},{"id":"18","c":1,"n":"C1S8","title":"X Marks the Spot","score":0,"rating":76.8,"rank":8,"v":[52400,22800,15900,3000,7700],"reason":"This season predates the boss keycard system.","urls":["https://progameguides.com/fortnite/fortnite-how-to-open-vaults/"],"ip":null,"ikey":false,"boss":{"names":[],"guest":[],"both":[],"launch":[],"note":"This season preceded the named boss system. Limited modes and player transformations are excluded.","urls":["https://www.dexerto.com/fortnite/how-to-defeat-meowscles-and-get-mythic-peow-peow-rifle-in-fortnite-1338437/","https://www.fortnite.com/news/fortnite-og-drop-back-into-battle-royale-chapter-1"]}},{"id":"19","c":1,"n":"C1S9","title":"The Future Is Yours","score":0,"rating":67.14,"rank":25,"v":[28600,18400,18500,4600,8500],"reason":"This season predates the boss keycard system.","urls":["https://progameguides.com/fortnite/fortnite-how-to-open-vaults/"],"ip":null,"ikey":false,"boss":{"names":[],"guest":[],"both":[],"launch":[],"note":"This season preceded the named boss system. Limited modes and player transformations are excluded.","urls":["https://www.dexerto.com/fortnite/how-to-defeat-meowscles-and-get-mythic-peow-peow-rifle-in-fortnite-1338437/","https://www.fortnite.com/news/fortnite-og-drop-back-into-battle-royale-chapter-1"]}},{"id":"1X","c":1,"n":"C1SX","title":"Out of Time","score":0,"rating":64.96,"rank":27,"v":[33400,15800,16800,5600,13200],"reason":"This season predates the boss keycard system.","urls":["https://progameguides.com/fortnite/fortnite-how-to-open-vaults/"],"ip":null,"ikey":false,"boss":{"names":[],"guest":[],"both":[],"launch":[],"note":"This season preceded the named boss system. Limited modes and player transformations are excluded.","urls":["https://www.dexerto.com/fortnite/how-to-defeat-meowscles-and-get-mythic-peow-peow-rifle-in-fortnite-1338437/","https://www.fortnite.com/news/fortnite-og-drop-back-into-battle-royale-chapter-1"]}},{"id":"21","c":2,"n":"C2S1","title":"New World","score":0,"rating":56.3,"rank":36,"v":[25900,15700,23700,7100,18700],"reason":"The boss keycard system arrived the following season.","urls":["https://progameguides.com/fortnite/fortnite-how-to-open-vaults/"],"ip":null,"ikey":false,"boss":{"names":[],"guest":[],"both":[],"launch":[],"note":"Storm King was a limited-time mode. The named boss system began the following season.","urls":["https://progameguides.com/fortnite/fortnite-how-to-open-vaults/","https://win.gg/news/how-to-beat-fortnite-storm-king-in-chapter-2s-fortnitemares/","https://www.dbltap.com/posts/where-to-fight-bosses-in-fortnite-chapter-2-season-4-iron-man-doctor-doom-wolverine-01emvtjm7rq6","https://www.fortnite.com/news/battle-royale-update-fortnitemares-what-s-new-in-11-10?lang=en-US","https://www.fortnite.com/news/battle-royale-update-fortnitemares-what-s-new-in-11-10"]}},{"id":"22","c":2,"n":"C2S2","title":"Top Secret","score":2,"rating":90.08,"rank":1,"v":[196000,19100,8500,2100,13100],"reason":"Midas, Skye, Brutus and other agents each guarded their own base. Deadpool later took over the Yacht and dropped Mythic Hand Cannons along with its keycard.","urls":["https://www.pcgamer.com/fortnite-vault-locations/","https://www.dexerto.com/fortnite/how-to-defeat-midas-and-get-mythic-drum-gun-in-fortnite-season-2-1336947/","https://www.fortnite.com/news/the-fortnite-deadpool-outfit-is-here-and-deadpool-has-taken-over-the-yacht","https://www.reddit.com/r/FortniteBR/comments/g1zwwm","https://culturedvultures.com/fortnite-deadpools-hand-cannons-stats-location/"],"ip":"Deadpool","ikey":true,"boss":{"names":["Midas","Brutus","Skye","TNTina","Meowscles","Deadpool"],"guest":["Deadpool"],"both":["Midas","Brutus","Skye","TNTina","Meowscles","Deadpool"],"launch":["Midas","Brutus","Skye","TNTina","Meowscles"],"note":"Five agents at launch. Deadpool later took over the Yacht and dropped his Mythic Hand Cannons and a keycard. Six distinct bosses across the season, five bases.","urls":["https://www.pcgamer.com/fortnite-vault-locations/","https://culturedvultures.com/fortnite-deal-damage-to-bosses-locations/","https://www.fortnite.com/news/the-fortnite-deadpool-outfit-is-here-and-deadpool-has-taken-over-the-yacht","https://culturedvultures.com/fortnite-deadpools-hand-cannons-stats-location/"]}},{"id":"23","c":2,"n":"C2S3","title":"Splashdown","score":2,"rating":73.31,"rank":13,"v":[45400,22900,15800,4700,8900],"reason":"Jules, Ocean and Kit each offered Mythic gear and a vault keycard.","urls":["https://www.gosunoob.com/fortnite-battle-royale/boss-locations-kit-ocean-jules/"],"ip":"","ikey":false,"boss":{"names":["Jules","Kit","Ocean"],"guest":[],"both":["Jules","Kit","Ocean"],"launch":["Jules","Kit","Ocean"],"note":"All three bosses carried signature Mythics and vault keycards.","urls":["https://www.gosunoob.com/fortnite-battle-royale/boss-locations-kit-ocean-jules/","https://us.millenium.gg/news/18845.html","https://primagames.com/tips/all-new-fortnite-chapter-2-season-3-bosses"]}},{"id":"24","c":2,"n":"C2S4","title":"Nexus War","score":2,"rating":83.84,"rank":2,"v":[111000,23000,12200,3500,11600],"reason":"Doctor Doom guarded a vault at launch and dropped his Arcane Gauntlets. Iron Man joined later at Stark Industries.","urls":["https://www.dbltap.com/posts/where-to-fight-bosses-in-fortnite-chapter-2-season-4-iron-man-doctor-doom-wolverine-01emvtjm7rq6","https://www.dexerto.com/fortnite/how-to-defeat-iron-man-in-fortnite-open-stark-industries-vault-1418339/","https://www.dexerto.com/fortnite/how-to-defeat-doctor-doom-in-fortnite-mystical-bomb-arcane-gauntlets-1411751/"],"ip":"Doctor Doom and Iron Man","ikey":true,"boss":{"names":["Doctor Doom","Iron Man","Wolverine","Shadow Midas"],"guest":["Doctor Doom","Iron Man","Wolverine"],"both":["Doctor Doom","Iron Man"],"launch":["Doctor Doom"],"note":"Doctor Doom at launch, Iron Man and Wolverine later. Includes Shadow Midas during the Fortnitemares takeover of core Solo, Duos and Squads. Excluding this takeover yields three. Excludes generic Gorger drones.","urls":["https://www.dbltap.com/posts/where-to-fight-bosses-in-fortnite-chapter-2-season-4-iron-man-doctor-doom-wolverine-01emvtjm7rq6","https://www.dexerto.com/fortnite/how-to-defeat-iron-man-in-fortnite-open-stark-industries-vault-1418339/","https://www.dexerto.com/fortnite/how-to-defeat-doctor-doom-in-fortnite-mystical-bomb-arcane-gauntlets-1411751/","https://www.fortnite.com/news/join-shadow-midas-to-get-revenge-in-fortnitemares-2020?lang=en-US","https://www.pcgamer.com/fortnite-shadow-midas/","https://gameranx.com/features/id/210345/article/fortnite-how-to-access-doctor-dooms-vault-challenge-guide/","https://www.fortnite.com/news/the-nexus-war-heats-up-with-the-stark-industries-update"]}},{"id":"25","c":2,"n":"C2S5","title":"Zero Point","score":0,"rating":62.7,"rank":31,"v":[33100,20200,21700,7500,14800],"reason":"The Mandalorian dropped signature gear. I found no associated loot vault.","urls":["https://www.charlieintel.com/fortnite/how-to-defeat-fortnites-mandalorian-and-claim-the-mythic-items-67318/"],"ip":"The Mandalorian","ikey":false,"boss":{"names":["The Mandalorian","Ruckus","Predator"],"guest":["The Mandalorian","Predator"],"both":[],"launch":["The Mandalorian","Ruckus"],"note":"Ruckus was a hostile elimination target at launch. Predator arrived midseason. None held a vault key.","urls":["https://dotesports.com/fortnite/news/where-to-find-all-of-fortnites-bosses-in-chapter-2-season-5","https://attackofthefanboy.com/guides/fortnite-mandalorian-challenge-how-to-defeat-ruckus-location/","https://www.pcgamer.com/defeat-predator-fortnite/"]}},{"id":"26","c":2,"n":"C2S6","title":"Primal","score":0,"rating":34.93,"rank":44,"v":[26200,11800,18100,10200,67200],"reason":"The Spire bosses had signature drops without an associated vault key.","urls":["https://www.gamepur.com/guides/how-to-get-the-spire-assassins-mythic-recycler-in-fortnite-chapter-2-season-6"],"ip":"","ikey":false,"boss":{"names":["Spire Assassin","Spire Guardian","Glyph Master Raz"],"guest":[],"both":[],"launch":["Spire Assassin","Spire Guardian"],"note":"Six identical guardians count once. Raz arrived later. Excludes hostile vendors Raptor, Blackheart, Zenith and Jekyll, who sold services after combat. Including these as bosses would move this season to 4+.","urls":["https://progameguides.com/fortnite/all-boss-locations-in-fortnite-chapter-2-season-6/","https://www.dexerto.com/fortnite/how-to-defeat-glyph-master-raz-in-fortnite-and-get-mythic-explosive-bow-1562117/","https://www.gamepur.com/guides/how-to-get-the-spire-assassins-mythic-recycler-in-fortnite-chapter-2-season-6"]}},{"id":"27","c":2,"n":"C2S7","title":"Invasion","score":0,"rating":70,"rank":16,"v":[49200,23100,18200,6300,13500],"reason":"Slone’s Pulse Rifle did not unlock a loot room. The Mothership used a separate challenge.","urls":["https://fortniteinsider.com/new-fortnite-season-7-doctor-slone-boss-location-slones-pulse-rifle-mythic-weapon/"],"ip":"","ikey":false,"boss":{"names":["Doctor Slone","Zyg and Choppy"],"guest":[],"both":[],"launch":["Doctor Slone"],"note":"Zyg and Choppy count as one encounter. Excludes two fight-to-shop NPCs, Riot and crossover Guggimon. Some guides call these bosses, which would raise the count to four and add a crossover.","urls":["https://fortniteinsider.com/new-fortnite-season-7-doctor-slone-boss-location-slones-pulse-rifle-mythic-weapon/","https://www.gamepur.com/guides/all-boss-locations-in-fortnite-chapter-2-season-7","https://www.gamepur.com/guides/where-to-dance-near-zyg-and-choppy-in-fortnite-chapter-2-season-7","https://www.dexerto.com/fortnite/guggimon-fortnite-interview-1591518/"]}},{"id":"28","c":2,"n":"C2S8","title":"Cubed","score":0,"rating":63.73,"rank":28,"v":[29700,16800,18000,6400,12100],"reason":"Slone’s Mythic burst rifle had no associated vault unlock.","urls":["https://estnn.com/fortnite-how-to-get-slones-mythic-burst-assault-rifle-in-chapter-2-season-8/"],"ip":"","ikey":false,"boss":{"names":["Doctor Slone","Cube Assassin","Caretaker"],"guest":[],"both":[],"launch":["Doctor Slone","Cube Assassin"],"note":"Cube Assassin was an encounter boss in the launch roster. Sideways Anomalies were disabled for much of launch week, so day-one availability is uncertain. Caretakers count once for their regular BR encounter, excluding the separate Horde Rush mode.","urls":["https://www.dualshockers.com/where-is-dr-slone-in-fortnite-chapter-2-season-8/","https://www.dexerto.com/fortnite/where-is-the-cube-assassin-in-fortnite-1664464/","https://progameguides.com/fortnite/where-to-find-npc-13-cube-assassin-in-fortnite-chapter-2-season-8/","https://www.gamerevolution.com/news/692803-fortnite-disabled-sideways-anomaly-error-where-is","https://www.fortnite.com/news/fortnite-v18-21-fortnitemares-wrath-of-the-cube-queen"]}},{"id":"31","c":3,"n":"C3S1","title":"Flipped","score":1,"rating":76.2,"rank":9,"v":[54600,18900,13200,3700,9800],"reason":"Gunnar at Covert Cavern dropped his Stinger SMG and the keycard midseason.","urls":["https://www.dexerto.com/fortnite/how-to-defeat-gunnar-in-fortnite-and-get-the-covert-cavern-keycard-1753144/"],"ip":"","ikey":false,"boss":{"names":["The Foundation","Gunnar"],"guest":[],"both":["Gunnar"],"launch":["The Foundation"],"note":"The Foundation guarded Sanctuary. Gunnar later brought a Mythic and keycard to Covert Cavern.","urls":["https://progameguides.com/fortnite/where-is-npc-4-the-foundation-in-fortnite-chapter-3-season-1/","https://www.dexerto.com/fortnite/how-to-defeat-gunnar-in-fortnite-and-get-the-covert-cavern-keycard-1753144/"]}},{"id":"32","c":3,"n":"C3S2","title":"Resistance","score":1,"rating":62.8,"rank":30,"v":[24500,13700,15600,5500,10700],"reason":"Gunnar still qualified at Command Cavern. The other Mythic bosses lacked that combination.","urls":["https://www.gamepur.com/guides/all-boss-locations-in-fortnite-chapter-3-season-2"],"ip":"","ikey":false,"boss":{"names":["Gunnar","Huntermaster Saber","Doctor Slone","The Foundation"],"guest":[],"both":["Gunnar"],"launch":["Gunnar","Huntermaster Saber","Doctor Slone","The Foundation"],"note":"The Foundation retained a boss fight despite a weaker drop. Only Gunnar granted vault access.","urls":["https://www.gamepur.com/guides/all-boss-locations-in-fortnite-chapter-3-season-2","https://www.turtlebeach.com/blog/fortnite-npc-locations"]}},{"id":"33","c":3,"n":"C3S3","title":"Vibin’","score":0,"rating":53.79,"rank":37,"v":[18800,10500,17200,7400,15100],"reason":"Darth Vader dropped his lightsaber without a linked vault.","urls":["https://www.fortnite.com/news/fortnite-battle-royale-v21-10-update-darth-vaders-lightsaber-super-level-styles-looking-for-party-and-more?filter_by=popular7&lang=en-US"],"ip":"Darth Vader","ikey":false,"boss":{"names":["Darth Vader"],"guest":["Darth Vader"],"both":[],"launch":[],"note":"Vader arrived in v21.10. The Foundation became a vendor. No named boss found at launch.","urls":["https://www.fortnite.com/news/fortnite-battle-royale-v21-10-update-darth-vaders-lightsaber-super-level-styles-looking-for-party-and-more?filter_by=popular7&lang=en-US","https://www.ginx.tv/en/all-fortnite-chapter-3-season-3-npc-locations","https://www.touchtapplay.com/npc-locations-in-fortnite-chapter-3-season-3/"]}},{"id":"34","c":3,"n":"C3S4","title":"Paradise","score":0,"rating":47.72,"rank":40,"v":[16100,9200,15200,7700,19900],"reason":"The Herald dropped a Mythic rifle. Vault keys came from separate loot.","urls":["https://esports.gg/news/fortnite/the-herald-in-fortnite-how-to-defeat-get-mythic-burst-rifle/","https://www.fortnite.com/news/fortnite-v22-30-star-wars-luke-leia-and-han-drop-in-for-skywalker-week?lang=en-US"],"ip":"Darth Vader","ikey":false,"boss":{"names":["The Herald","The Inkquisitor","Willow","Darth Vader"],"guest":["Darth Vader"],"both":[],"launch":["The Herald"],"note":"The Herald at launch, Willow and the Inkquisitor at Fortnitemares, then Vader at Skywalker Week. Vault keys were separate.","urls":["https://esports.gg/news/fortnite/the-herald-in-fortnite-how-to-defeat-get-mythic-burst-rifle/","https://www.touchtapplay.com/all-npc-locations-in-fortnite-chapter-3-season-4/","https://www.fortnite.com/news/fortnite-v22-30-star-wars-luke-leia-and-han-drop-in-for-skywalker-week?lang=en-US","https://www.fortnite.com/news/fortnite-v22-20-party-hard-during-fortnitemares-2022"]}},{"id":"41","c":4,"n":"C4S1","title":"A New Beginning","score":0,"rating":69.62,"rank":17,"v":[31600,13700,12600,4000,8700],"reason":"Most Wanted guards dropped keycards. The Heisted Exotics came from the vault. No signature Mythic from the guard.","urls":["https://www.gamerevolution.com/guides/934842-fortnite-vault-keycard-location-get-inside-most-wanted-vaults","https://www.fortnite.com/news/fortnite-battle-royale-v23-40-score-big-in-fortnite-most-wanted?lang=en-US"],"ip":"","ikey":false,"boss":{"names":["The Ageless Champion","Cold Blooded Boss"],"guest":[],"both":[],"launch":["The Ageless Champion"],"note":"Most Wanted added the Cold Blooded Boss at three vaults. Counted once by type. The keycards led to Exotics, not a signature Mythic drop.","urls":["https://progameguides.com/fortnite/where-to-find-the-ageless-champion-boss-in-fortnite/","https://www.fortnite.com/news/fortnite-battle-royale-v23-40-score-big-in-fortnite-most-wanted?lang=en-US","https://www.gamerevolution.com/guides/934842-fortnite-vault-keycard-location-get-inside-most-wanted-vaults"]}},{"id":"42","c":4,"n":"C4S2","title":"MEGA","score":1,"rating":68.42,"rank":23,"v":[28800,12300,11600,4100,8700],"reason":"Highcard awarded his rifle and a vault keycard. Repeated appearances count once.","urls":["https://twinfinite.net/guides/how-to-beat-highcard-boss-in-fortnite-chapter-4-season-2/","https://esports.gg/news/fortnite/all-mythics-in-fortnite-chapter-4-season-2/","https://fortnitetracker.com/fortnite/articles/where-is-darth-vader-in-fortnite-chapter-4-season-2"],"ip":"Darth Vader","ikey":false,"boss":{"names":["Highcard","Darth Vader"],"guest":["Darth Vader"],"both":["Highcard"],"launch":["Highcard"],"note":"Highcard repeated across locations. Vader arrived during Find the Force and dropped a lightsaber.","urls":["https://n4g.com/articles/all-boss-locations-in-fortnite-chapter-4-season-2","https://twinfinite.net/guides/how-to-beat-highcard-boss-in-fortnite-chapter-4-season-2/","https://fortnitetracker.com/fortnite/articles/where-is-darth-vader-in-fortnite-chapter-4-season-2","https://twinfinite.net/guides/where-find-darth-vader-fortnite/"]}},{"id":"43","c":4,"n":"C4S3","title":"Wilds","score":1,"rating":40.16,"rank":42,"v":[14600,7200,13600,7700,28500],"reason":"Highcard returned at several vaults with the same signature rifle.","urls":["https://www.dualshockers.com/fortnite-chapter-4-season-3-vault-hidden-ruin-locations/","https://www.dualshockers.com/fortnite-chapter-4-season-3-exotic-mythic-locations/"],"ip":"","ikey":false,"boss":{"names":["Highcard","Wildguard Relik"],"guest":[],"both":["Highcard"],"launch":["Highcard"],"note":"Relik joined in v25.10. Only Highcard also provided access to a vault.","urls":["https://gameranx.com/features/id/469183/article/fortnite-all-npc-locations-in-chapter-4-season-3/","https://www.fortnite.com/news/fortnite-battle-royale-v25-10-update-covertly-approach-prey-with-the-cloak-gauntlets","https://www.dualshockers.com/fortnite-chapter-4-season-3-exotic-mythic-locations/"]}},{"id":"44","c":4,"n":"C4S4","title":"Last Resort","score":2,"rating":69.48,"rank":19,"v":[30200,13500,11300,4000,8600],"reason":"Kado Thorne and the Hearts Dealer each dropped a different Mythic and a vault keycard.","urls":["https://progameguides.com/fortnite/how-to-defeat-the-hearts-dealer-boss-in-fortnite/","https://progameguides.com/fortnite/how-to-beat-kado-thorne-boss-in-fortnite/"],"ip":"","ikey":false,"boss":{"names":["Kado Thorne","Hearts Dealer","Diamond Dealer","The Dealer"],"guest":[],"both":["Kado Thorne","Hearts Dealer","Diamond Dealer"],"launch":["Kado Thorne","Hearts Dealer","Diamond Dealer","The Dealer"],"note":"The Dealer is a named minor boss at smaller vaults, counted once. Excluding minor bosses gives three. Thorne’s vampire form is the same character.","urls":["https://progameguides.com/fortnite/how-to-defeat-the-hearts-dealer-boss-in-fortnite/","https://progameguides.com/fortnite/how-to-beat-kado-thorne-boss-in-fortnite/","https://progameguides.com/fortnite/how-to-defeat-the-diamond-dealer-boss-in-fortnite-map/","https://progameguides.com/fortnite/how-to-unlock-the-vault-at-mega-city-in-fortnite-chapter-4-season-2/","https://www.fortnite.com/news/fortnitemares-2023-dawns-in-the-fortnite-battle-royale-v26-30-update"]}},{"id":"OG","c":4,"n":"OG","title":"Fortnite OG","score":0,"rating":81.01,"rank":3,"v":[73700,18700,11000,2200,10100],"reason":"The 2023 return to the Chapter 1 map had no qualifying boss route.","urls":["https://www.fortnite.com/news/fortnite-og-drop-back-into-battle-royale-chapter-1?lang=en-US"],"ip":"","ikey":false,"boss":{"names":[],"guest":[],"both":[],"launch":[],"note":"Throwback to Chapter 1. Excluded from the main analysis and chapter averages. The 2023 OG season returned to a map without NPC bosses.","urls":["https://twinfinite.net/guides/all-npc-locations-in-fortnite-og/","https://www.fortnite.com/news/fortnite-og-drop-back-into-battle-royale-chapter-1"]}},{"id":"51","c":5,"n":"C5S1","title":"Underground","score":2,"rating":77.35,"rank":6,"v":[51600,16000,11200,3100,8600],"reason":"Five Society bosses each offered a Mythic and a medallion that opened a vault. Peter Griffin was one of the five.","urls":["https://www.gamepur.com/guides/all-medallion-locations-bosses-in-fortnite-chapter-5-season-1-underground","https://www.fortnitenav.com/articles/fortnite-chapter-5-season-1-every-mythic-weapon-and-medallion.html","https://www.ggrecon.com/guides/fortnite-where-is-peter-griffin-on-map/","https://primagames.com/tips/how-to-find-and-beat-peter-griffin-in-fortnite-chapter-5-season-1"],"ip":"Peter Griffin","ikey":true,"boss":{"names":["Oscar","Nisha","Montague","Valeria","Peter Griffin","Krampus"],"guest":["Peter Griffin"],"both":["Oscar","Nisha","Montague","Valeria","Peter Griffin"],"launch":["Oscar","Nisha","Montague","Valeria","Peter Griffin"],"note":"Five Society bosses at launch. Winterfest added Krampus, a folklore character. Generic Legion guards excluded.","urls":["https://www.fortnite.com/news/join-the-fight-in-fortnite-battle-royale-chapter-5-season-1-underground","https://www.gamepur.com/guides/all-medallion-locations-bosses-in-fortnite-chapter-5-season-1-underground","https://www.fortnitenav.com/articles/fortnite-chapter-5-season-1-every-mythic-weapon-and-medallion.html","https://www.gamepur.com/guides/how-to-find-krampus-and-his-present-stash-in-fortnite-winterfest","https://attackofthefanboy.com/guides/how-to-unlock-the-snooty-steppes-vault-in-fortnite/","https://primagames.com/tips/how-to-find-and-beat-peter-griffin-in-fortnite-chapter-5-season-1"]}},{"id":"52","c":5,"n":"C5S2","title":"Myths & Mortals","score":0,"rating":63.56,"rank":29,"v":[24000,11300,12100,4700,10300],"reason":"The god bosses and the loot bunkers had independent access rules.","urls":["https://earlygame.com/news/vault-locations-bunkers-change-chapter-5-season-2","https://www.charlieintel.com/fortnite/how-to-get-darth-vaders-lightsaber-vader-locations-183201/"],"ip":"Darth Vader","ikey":false,"boss":{"names":["Zeus","Hades","Ares","Cerberus","Darth Vader"],"guest":["Darth Vader"],"both":[],"launch":["Zeus","Hades","Ares","Cerberus"],"note":"Four Olympians at launch. Darth Vader arrived in May. Midas offered services and did not qualify.","urls":["https://www.escapistmagazine.com/fortnite-boss-locations-weapons/","https://www.fortnite.com/news/star-wars-lands-in-the-fortnite-universe-the-eve-of-star-wars-day","https://earlygame.com/news/vault-locations-bunkers-change-chapter-5-season-2"]}},{"id":"53","c":5,"n":"C5S3","title":"Wrecked","score":0,"rating":48.21,"rank":39,"v":[21900,6700,8700,4800,25300],"reason":"The bosses unlocked special vehicles. The main score excludes garages.","urls":["https://www.fortnite.com/news/crash-the-party-in-fortnite-battle-royale-chapter-5-season-3-wrecked?lang=en-US","https://www.gameleap.com/articles/every-pirate-npc-location-in-fortnite-chapter-5-season-3"],"ip":"","ikey":false,"boss":{"names":["The Machinist","Ringmaster Scarr","Megalo Don"],"guest":[],"both":[],"launch":["The Machinist","Ringmaster Scarr","Megalo Don"],"note":"Boss garages awarded vehicles. Cerberus and Oscar returned as optional duel NPCs and are excluded.","urls":["https://www.fortnite.com/news/crash-the-party-in-fortnite-battle-royale-chapter-5-season-3-wrecked","https://www.escapistmagazine.com/all-boss-locations-in-fortnite-season-3-wrecked-mythic-weapons-medallions/","https://www.radiotimes.com/technology/gaming/fortnite-melee-weapons/","https://www.gameleap.com/articles/every-pirate-npc-location-in-fortnite-chapter-5-season-3"]}},{"id":"54","c":5,"n":"C5S4","title":"Absolute Doom","score":0,"rating":69.58,"rank":18,"v":[26700,10800,9300,3300,7700],"reason":"Doom and the other bosses awarded Mythics and medallions without an associated loot vault.","urls":["https://www.nintendo.com/us/whatsnew/be-a-marvel-hero-in-fortnite-battle-royale-chapter-5-season-4-absolute-doom/"],"ip":"Doombot","ikey":false,"boss":{"names":["Doombot","Mysterio","Emma Frost","Billy","Ultima Carver"],"guest":["Doombot","Mysterio","Emma Frost","Billy"],"both":[],"launch":["Doombot","Mysterio","Emma Frost"],"note":"Fortnitemares added Billy and Ultima Carver. Excludes the one-off global Doom event, player transformations and Day of Doom mode.","urls":["https://www.fortnite.com/news/be-a-marvel-hero-in-fortnite-battle-royale-chapter-5-season-4-absolute-doom","https://gameranx.com/features/id/505815/article/fortnite-all-boss-locations-and-medallion-abilities-chapter-5-season-4/","https://www.dexerto.com/fortnite/how-to-find-and-defeat-ultima-carver-in-fortnite-2935188/","https://www.fortnite.com/news/fortnitemares-2024-afflicts-the-island-in-battle-royale-v31-40?lang=en-US"]}},{"id":"RM","c":5,"n":"Remix","title":"Chapter 2 Remix","score":2,"rating":77,"rank":7,"v":[33800,10700,7400,2000,5800],"reason":"The Doggpound, Yacht and Rig each had a different boss with a Mythic and a keycard. Snoop Dogg dropped his Drum Gun and a vault keycard at the Doggpound.","urls":["https://dotesports.com/fortnite/news/all-fortnite-remix-bosses-and-vault-locations","https://www.fortnite.com/news/fortnite-chapter-2-remix-run-it-back-with-snoop-eminem-ice-spice-and-juice-wrld-in-battle-royale"],"ip":"Snoop Dogg","ikey":true,"boss":{"names":["Snoop Dogg","Meowdas","Dynamo TNTina","Eminem","Ice Spice","Kit"],"guest":["Snoop Dogg","Eminem","Ice Spice"],"both":["Snoop Dogg","Meowdas","Dynamo TNTina","Eminem","Ice Spice","Kit"],"launch":["Snoop Dogg","Meowdas","Dynamo TNTina"],"note":"Throwback to Chapter 2. Excluded from the main analysis and chapter averages. Eminem, Ice Spice and Kit joined after launch. All six bosses dropped signature Mythics and keycards.","urls":["https://dotesports.com/fortnite/news/all-fortnite-remix-bosses-and-vault-locations","https://www.fortnite.com/news/fortnite-chapter-2-remix-run-it-back-with-snoop-eminem-ice-spice-and-juice-wrld-in-battle-royale","https://www.dexerto.com/fortnite/how-to-get-mythic-rg-minigun-in-fortnite-2974524/","https://www.dexerto.com/fortnite/how-to-get-ice-spice-grappler-and-rifle-mythics-in-fortnite-2978433/","https://www.dexerto.com/fortnite/how-to-get-kits-charge-shotgun-shockwave-launcher-in-fortnite-2986231/","https://www.polygon.com/fortnite-guide/474221/doggpound-vault-how-to-open-snoop-dogg-keycard"]}},{"id":"61","c":6,"n":"C6S1","title":"Hunters","score":0,"rating":68.99,"rank":21,"v":[22900,8900,7800,2600,7200],"reason":"Nightshift Forest’s vault used the Bushranger interaction. Boss medallions were separate. A player controlled Godzilla.","urls":["https://www.shacknews.com/article/142397/open-mythic-vault-mythic-key-location-fortnite-chapter-6","https://www.polygon.com/fortnite-guide/488271/medallion-locations-chapter-6","https://www.fortnite.com/news/become-godzilla-in-fortnite-battle-royale?lang=en-US"],"ip":"","ikey":false,"boss":{"names":["Shogun X","Night Rose"],"guest":[],"both":[],"launch":["Shogun X","Night Rose"],"note":"Both phases of Shogun X count once. Generic Demon Warriors are excluded as minor enemies. A player controlled Godzilla.","urls":["https://www.fortnite.com/news/fight-as-a-ronin-in-fortnite-battle-royale-chapter-6-season-1-hunters?lang=en-US","https://www.polygon.com/fortnite-guide/490057/demons-locations-where-to-find","https://www.fortnite.com/news/become-godzilla-in-fortnite-battle-royale?lang=en-US"]}},{"id":"62","c":6,"n":"C6S2","title":"Lawless","score":0,"rating":67.64,"rank":24,"v":[16600,6700,6700,2400,5400],"reason":"Fletcher Kane could defend a vault, but breaching the door required tools. His drop did not open it.","urls":["https://www.fortnite.com/news/run-amok-in-fortnite-battle-royale-chapter-6-season-2-lawless","https://beebom.com/how-open-vaults-fortnite-chapter-6-season-2/","https://www.fortnite.com/news/test-your-might-against-scorpion-in-fortnite-battle-royale?lang=en-US"],"ip":"Scorpion","ikey":false,"boss":{"names":["Fletcher Kane","Shogun X","Scorpion"],"guest":["Scorpion"],"both":[],"launch":["Fletcher Kane","Shogun X"],"note":"Scorpion joined on April 1. Kane defended a vault, but players breached it with tools.","urls":["https://www.fortnite.com/news/run-amok-in-fortnite-battle-royale-chapter-6-season-2-lawless","https://www.fortnite.com/news/test-your-might-against-scorpion-in-fortnite-battle-royale"]}},{"id":"6A","c":6,"n":"C6MS1","title":"Galactic Battle","score":0,"rating":42,"rank":41,"v":[8100,3000,5100,2800,13400],"reason":"Galactic Battle had secret loot rooms and bosses like Phasma. I found no qualifying key drop.","urls":["https://www.destructoid.com/all-secret-vault-locations-in-fortnite-chapter-6-season-3/","https://www.escapistmagazine.com/where-to-find-and-defeat-captain-phasma-in-fortnite-galactic-battle/"],"ip":"Captain Phasma","ikey":false,"boss":{"names":["Darth Vader","Captain Phasma"],"guest":["Darth Vader","Captain Phasma"],"both":[],"launch":["Darth Vader","Captain Phasma"],"note":"Vader’s Samurai and later appearances count as one character. Training holograms are excluded.","urls":["https://www.fortnite.com/news/strap-in-starfighter-star-wars-is-taking-over-in-fortnite-galactic-battle?lang=en-US","https://www.fortnite.com/news/this-will-be-a-day-long-remembered-speak-with-darth-vader-in-fortnite?lang=en-US"]}},{"id":"63","c":6,"n":"C6S3","title":"Super","score":0,"rating":60.24,"rank":33,"v":[10700,4700,5700,2600,5800],"reason":"Super had bosses including Daigo. I found no linked loot vault for their signature drops. Superman was a player transformation.","urls":["https://www.fortnite.com/news/unleash-your-true-power-in-fortnite-battle-royale-super","https://www.fortnite.com/news/don-the-cape-of-superman-in-fortnite-battle-royale?lang=en-US"],"ip":"","ikey":false,"boss":{"names":["Mask Maker Daigo","Kor"],"guest":[],"both":[],"launch":["Mask Maker Daigo","Kor"],"note":"Spires are environmental encounters. Superman was a player transformation.","urls":["https://www.fortnite.com/news/unleash-your-true-power-in-fortnite-battle-royale-super","https://beebom.com/fortnite-chapter-6-season-3-super-npc-locations/","https://www.fortnite.com/news/don-the-cape-of-superman-in-fortnite-battle-royale?lang=en-US"]}},{"id":"64","c":6,"n":"C6S4","title":"Shock ’N Awesome","score":0,"rating":49.95,"rank":38,"v":[6500,3100,5300,2600,6800],"reason":"Shock ’N Awesome rewarded boss kills with Mythics and medallions. I found no linked vault.","urls":["https://www.turtlebeach.com/blog/fortnite-chapter-6-season-4-patch-notes-full-update-notes-and-more","https://esports.gg/guides/fortnite/fortnitemares-2025-bosses/"],"ip":"Jason Voorhees","ikey":false,"boss":{"names":["The Queen","Giant Queen","Jason Voorhees","Doja Cat","Ultima Carver"],"guest":["Jason Voorhees","Doja Cat"],"both":[],"launch":["The Queen"],"note":"Three Queen locations count once. The Megazord encounter added a Giant Queen, and Fortnitemares added three bosses. Combining the two Queens still gives 4+.","urls":["https://www.fortnite.com/news/bad-bugs-bite-the-bullet-in-fortnite-battle-royale-shock-n-awesome?lang=en-US","https://www.fortnite.com/news/summon-the-power-of-megazord-in-fortnite-battle-royale-v37-30?lang=en-US","https://esports.gg/guides/fortnite/fortnitemares-2025-bosses/"]}},{"id":"6B","c":6,"n":"C6MS2","title":"The Simpsons","score":0,"rating":72.8,"rank":14,"v":[16500,5000,3800,1400,4200],"reason":"The Simpsons bosses offered special weapons. I found no linked vault unlock.","urls":["https://techwiser.com/fortnite-simpsons-season-boss-locations/","https://esports.gg/guides/fortnite/fortnite-simpsons-boss-locations/"],"ip":"Evil Homer","ikey":false,"boss":{"names":["Evil Homer","Witch Marge","Krusty the Clown"],"guest":["Evil Homer","Witch Marge","Krusty the Clown"],"both":[],"launch":["Evil Homer","Witch Marge","Krusty the Clown"],"note":"The three Springfield bosses could appear in different matches. The Dober Men were guards.","urls":["https://esports.gg/guides/fortnite/fortnite-simpsons-boss-locations/","https://techwiser.com/fortnite-simpsons-season-boss-locations/"]}},{"id":"71","c":7,"n":"C7S1","title":"Pacific Break","score":0,"rating":59.01,"rank":34,"v":[8200,3800,5300,1800,4900],"reason":"The Unstable Element opened hidden vaults separately from Mythic boss rewards.","urls":["https://www.thespike.gg/fortnite/beginner-guides/how-to-use-unstable-element","https://www.destructoid.com/all-mythic-weapons-and-items-in-fornite-chapter-7-season-1-and-how-to-find-them/","https://primagames.com/tips/all-fortnite-chapter-7-season-1-boss-locations"],"ip":"","ikey":false,"boss":{"names":["Hush","Beach Brutus","Human Bill","Bigfoot"],"guest":[],"both":[],"launch":["Hush","Beach Brutus","Human Bill"],"note":"Bigfoot later joined the three launch bosses. The medallions let players transform.","urls":["https://esportsinsider.com/fortnite-chapter-7-season-1-boss-locations","https://www.destructoid.com/where-is-bigfoot-in-fortnite-chapter-7-season-1/"]}},{"id":"72","c":7,"n":"C7S2","title":"Showdown","score":0,"rating":68.58,"rank":22,"v":[10100,3500,3500,1200,3300],"reason":"Showdown included vaults with keycards collected separately from boss fights.","urls":["https://www.pcgamer.com/games/battle-royale/fortnite-best-landing-spots-map/","https://beebom.com/fortnite-boss-locations-chapter-7-season-2/"],"ip":"","ikey":false,"boss":{"names":["Dark Voyager","Squibbly","Ice King","Zadie"],"guest":[],"both":[],"launch":["Dark Voyager","Squibbly","Ice King","Zadie"],"note":"Roaming bosses count once each regardless of spawn.","urls":["https://www.pcgamer.com/games/battle-royale/fortnite-best-landing-spots-map/","https://beebom.com/fortnite-boss-locations-chapter-7-season-2/"]}},{"id":"73","c":7,"n":"C7S3","title":"Runners","score":0,"rating":69.43,"rank":20,"v":[10800,3200,2900,997,3600],"reason":"Runners used vault keys and keycards found in chests.","urls":["https://www.destructoid.com/all-vault-locations-in-fortnite-chapter-7-season-3/","https://beebom.com/fortnite-boss-guide-chapter-7-season-3/amp/"],"ip":"Skeletor","ikey":false,"boss":{"names":["Skeletor","Voidblade","Wolfe"],"guest":["Skeletor"],"both":[],"launch":["Skeletor","Voidblade","Wolfe"],"note":"The DC summer characters offered services and optional duels. Including them moves this season to 4+.","urls":["https://www.destructoid.com/all-boss-locations-in-fortnite-chapter-7-season-3-and-how-to-beat-them/","https://allthings.how/fortnite-chapter-7-season-3-bosses-locations-and-mythic-drops/","https://www.destructoid.com/all-batman-character-locations-in-fortnite-chapter-7-season-3/"]}},{"id":"74","c":7,"n":"C7S4","title":"Override","score":0,"rating":57.98,"rank":35,"v":[4800,2000,2400,1100,3100],"reason":"Override used puzzle keys at Stone Sanctum. I found no qualifying boss route.","urls":["https://games.gg/fortnite/guides/fortnite-how-to-open-the-stone-sanctum-vault/","https://beebom.com/fortnite-boss-guide-chapter-7-season-4/"],"ip":"Freddy Krueger","ikey":false,"boss":{"names":["Dr. Eggman","Hush","Adam Smasher","Freddy Krueger","Freddy Fazbear","Foxy","Chica","Bonnie","Mecha Ghosts"],"guest":["Dr. Eggman","Adam Smasher","Freddy Krueger","Freddy Fazbear","Foxy","Chica","Bonnie","Mecha Ghosts"],"both":[],"launch":["Dr. Eggman","Hush"],"note":"The two launch bosses were joined by Adam Smasher and several Fortnitemares bosses. The Mecha Ghosts count as one type.","urls":["https://www.destructoid.com/all-boss-locations-in-fortnite-chapter-7-season-4/","https://beebom.com/fortnite-boss-guide-chapter-7-season-4/"]}},{"id":"7M","c":7,"n":"C7MS","title":"Treasure Hunters","score":0,"rating":61.9,"rank":32,"v":[5400,1600,1500,515,3000],"reason":"Treasure Hunters used vault keys available through chests and Sprites.","urls":["https://www.destructoid.com/all-vault-locations-in-fortnite-treasure-hunters-and-how-to-get-keys/","https://timesaver.gg/blog/fortnite-bosses"],"ip":"Buggy","ikey":false,"boss":{"names":["A$AP Rocky","Lil Uzi Vert","Buggy","Oscar"],"guest":["A$AP Rocky","Lil Uzi Vert","Buggy"],"both":[],"launch":["A$AP Rocky"],"note":"The mini-season began with A$AP Rocky. Three more captains followed, with Oscar last.","urls":["https://www.destructoid.com/all-boss-locations-in-fortnite-treasure-hunters/","https://www.theclick.gg/fortnite-treasure-hunters-boss-locations-and-drops/","https://timesaver.gg/blog/fortnite-oscar-boss"]}},{"id":"81","c":8,"n":"Infinite S1","title":"Infinite","score":0,"rating":36.6,"rank":43,"v":[3100,755,1100,489,6400],"reason":"Infinite Vaults open on player invasions. This season was ongoing at the time of analysis.","urls":["https://www.dexerto.com/fortnite/all-fortnite-bosses-how-to-defeat-them-2269277/","https://communities.epicgames.com/thread/v44-00-fortnite-infinite-update-notes/iN80/"],"ip":null,"ikey":false}];
@@ -1002,11 +1180,14 @@ function roster(raw,launch=false,artists=true) {
     return {...d,names,guests,pairs,ip,launch}
   })
 }
-function compare(rows, test=multiple) {
-  const blocks = byChapter(rows).map(seasons=>{
+// Only strata containing both reward groups can supply a comparison.
+function compare(rows, test=multiple, groupBy=s=>s.c) {
+  const levels=[...new Set(rows.map(groupBy))].sort((a,b)=>a-b)
+  const blocks = levels.map(c=>{
+    const seasons=rows.filter(s=>groupBy(s)===c)
     const [a,b]=split(seasons,test)
     const w=a.length*b.length/seasons.length
-    return {c:seasons[0].c,seasons,a,b,w,d:w?gap(a,b):null}
+    return {c,seasons,a,b,w,d:w?gap(a,b):null}
   }).filter(g=>g.w)
   const denom=sum(blocks.map(g=>g.w))
   const adjusted=denom?sum(blocks.map(g=>g.d*g.w))/denom:null
@@ -1014,7 +1195,7 @@ function compare(rows, test=multiple) {
 }
 // Keep the named roster intact. These two alternative rules change the
 // qualifying group, so carry their explanation into the season drilldown.
-function chapterCheck(seasons,key){
+function chapterCheck(seasons,key,matchSize=false){
   const rows=seasons.filter(s=>s.names.length && (key!=='midas'||s.id!=='22')).map(s=>{
     if(key==='copies'&&s.pairs.includes('Highcard'))return {...s,alternative:{
       label:'2+ Highcard fights · 1 boss type',
@@ -1027,8 +1208,19 @@ function chapterCheck(seasons,key){
     return s
   })
   const test=s=>!!s.alternative||multiple(s)||(key==='any'&&s.pairs.length>0)
-  const {blocks,adjusted}=compare(rows,test)
+  const {blocks,adjusted}=compare(rows,test,matchSize?s=>s.names.length:undefined)
   return {rows,blocks,adjusted,rawGap:gap(...split(rows,test))}
+}
+// Count any crossover here, even when that guest didn't have a vault.
+function crossoverGrid(seasons){
+  const rows=seasons.filter(s=>s.names.length)
+  const [guests,others]=split(rows,s=>s.guests.length>0)
+  const cells=[guests,others].map(g=>split(g,multiple).reverse())
+  return {rows,guests,others,cells,difference:gap(guests,others)}
+}
+function omissionRange(rows){
+  const gaps=rows.map(r=>gap(...split(rows.filter(s=>s.id!==r.id),multiple)))
+  return [Math.min(...gaps),Math.max(...gaps)]
 }
 // All possible reallocations of a fixed number of qualifying seasons within a chapter.
 function subsetSums(values,k,start=0) {
@@ -1070,7 +1262,7 @@ function csvFile(raw) {
   }
   return '\uFEFF'+cells.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
 }
-if(typeof module!=='undefined') module.exports={roster,compare,chapterCheck,matrixScore,permutation,withinR,positive,score,mean,gap,split,hasIP,multiple,csvFile,fixed,signed}
+if(typeof module!=='undefined') module.exports={roster,compare,crossoverGrid,omissionRange,chapterCheck,matrixScore,permutation,withinR,positive,score,mean,gap,split,hasIP,multiple,csvFile,fixed,signed}
 
 
 // Fit one intercept per reward group, plus an optional shared early-era coefficient.
@@ -1140,6 +1332,7 @@ if(typeof module!=='undefined') Object.assign(module.exports,{ranges,selectedSea
 
 const $=id=>document.getElementById(id)
 const full=roster(raw), launch=roster(raw,true)
+const words=n=>['zero','one','two','three','four','five','six'][n]||String(n)
 const count=n=>n+(n===1?' season':' seasons')
 const ratingLink='https://fortnite.gg/rankings/seasons?sort=date'
 const sortScore=(a,b)=>b.rating-a.rating
@@ -1176,7 +1369,7 @@ function bars(id,groups){
 // The opening fork compares the same two groups as the chapter chart.
 function rewardSplit(low,high){
  const graph=$('barsMain')
- const branch=(rows,label,kind)=>'<button type="button" class="yieldNode '+kind+'"><span class="yieldCount">'+label+'</span><strong class="value">'+fixed(score(rows))+'</strong><span class="small">'+count(rows.length)+'</span></button>'
+ const branch=(rows,label,kind)=>'<button type="button" class="yieldNode '+kind+'"><span class="yieldCount">'+label+'</span><strong class="value">'+fixed(score(rows))+'</strong><span class="small">'+count(rows.length)+'</span><span class="tally" aria-hidden="true">'+('<i></i>'.repeat(rows.length))+'</span></button>'
  graph.innerHTML='<div class="rewardFork"><div class="origin"><svg aria-hidden="true"><use href="#card"/></svg>Bosses with both rewards</div>'+
   '<svg class="routes" aria-hidden="true" viewBox="0 0 600 90" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round">'+
   '<path pathLength="1" class="stem" d="M300 0 V25"/>'+
@@ -1191,15 +1384,28 @@ function rewardSplit(low,high){
  }
 }
 
-let scope='standard',mainKey='split',timeKey='full'
+let scope='standard',mainKey='split',timeKey='full',matchKey='chapter'
 const scopeInputs=['gapRange','typeRange','exploreRange']
 const scoped=rows=>selectedSeasons(rows,scope)
+let omitMidas=false
 function plotMain(key){
  mainKey=key
- const rewards=key!=='any'
- const rows=scoped(full).filter(s=>s.names.length)
+ const available=scoped(full).filter(s=>s.names.length)
+ const scenario=key==='split'&&available.some(s=>s.id==='22')
+ if(!scenario)omitMidas=false
+ const rows=omitMidas?available.filter(s=>s.id!=='22'):available
  const [hi,lo]=split(rows,multiple)
- $('plotSub').textContent=count(rows.length)+' with bosses · Fortnite.GG rating out of 100'
+ const rewards=key!=='any'
+ $('gapControl').hidden=key!=='split'
+ $('removeMidas').hidden=!scenario
+ $('removeMidas').textContent=omitMidas?'Restore Midas’ season':'Remove Midas’ season'
+ $('removeMidas').classList.toggle('restore',omitMidas)
+ const result=gap(hi,lo)
+ const title=words(hi.length)
+ $('rewardTitle').innerHTML=key==='split'?title[0].toUpperCase()+title.slice(1)+' seasons<br> stood out':rewards?'Which rewards<br> stood out?':'What if we count<br> every boss?'
+ $('sampleStory').textContent=scope==='standard'?'I started with 43 seasons of Fortnite.GG ratings. I set aside two throwbacks, OG and Remix, and compared the 30 remaining seasons with bosses.':'I compared '+count(available.length)+' with bosses in this selection, counting each distinct boss once per season.'
+ $('gapReadout').innerHTML='Gap '+(omitMidas?'<span class="prior">'+signed(gap(...split(available,multiple)))+' → </span>':'')+'<strong>'+signed(result)+'</strong> pts'
+ $('plotSub').textContent=count(rows.length)+' with bosses · Rating out of 100'
  const groups=(rewards?[0,1,2]:[1,2,3,4]).map(i=>[
   (rewards&&i===2?'2+':tierLabel(i))+(rewards?' with both':i===1?' boss':' bosses'),
   rows.filter(s=>rewards?Math.min(2,s.pairs.length)===i:Math.min(4,s.names.length)===i),
@@ -1207,48 +1413,65 @@ function plotMain(key){
  ])
  if(key==='split')rewardSplit(lo,hi)
  else bars('barsMain',groups)
- let insight=key==='split'?'Seasons with at least two such bosses scored <strong>'+fixed(gap(hi,lo))+' points higher</strong> than seasons with just one or none.':rewards?
-  'The '+({2:'two',5:'five',6:'six'}[hi.length]||hi.length)+' seasons with two or more such bosses averaged <strong>'+fixed(score(hi))+'</strong>. The other '+lo.length+' averaged <strong>'+fixed(score(lo))+'</strong>, a gap of '+fixed(gap(hi,lo))+' points.':
-  'The average rating for two bosses was <strong>'+fixed(score(groups[1][1]))+'</strong>, compared with <strong>'+fixed(score(groups[2][1]))+'</strong> for three.'
- if(key==='split'&&scope==='standard'){
-  const withoutMidas=chapterCheck(rows,'midas').rawGap
-  insight+=' Even without Midas’ season, the gap was <strong>'+fixed(withoutMidas)+' points</strong>.'
+ let insight
+ if(key==='split'){
+  insight='In '+words(hi.length)+' seasons, multiple bosses each dropped a Mythic and unlocked a vault. Those seasons averaged <strong>'+fixed(result)+' points higher</strong> than the other '+lo.length+'.'
+  if(omitMidas)insight='Removing <strong>Top Secret</strong>, the highest-rated season, leaves '+words(hi.length)+' seasons with multiple bosses offering both rewards. They still averaged <strong>'+fixed(result)+' points higher</strong> than the other '+lo.length+'.'
+  else if(scenario)insight+=' Without Midas’ season, the gap was <strong>'+fixed(gap(hi.filter(s=>s.id!=='22'),lo))+' points</strong>.'
+ }else if(rewards){
+  const [none,one]=groups.map(g=>g[1])
+  insight='Seasons where no boss gave you a Mythic and vault access averaged <strong>'+fixed(score(none))+'</strong>. With one such boss the average was <strong>'+fixed(score(one))+'</strong>. With two or more it was <strong>'+fixed(score(hi))+'</strong>.'
+ }else{
+  insight='Counting every boss, regardless of loot, gives a different picture. Seasons with two bosses averaged <strong>'+fixed(score(groups[1][1]))+'</strong> against <strong>'+fixed(score(groups[2][1]))+'</strong> for three.'
  }
  $('mainInsight').innerHTML=insight
 }
+$('removeMidas').onclick=()=>{omitMidas=!omitMidas;plotMain('split')}
 segments('mode','split',plotMain)
 function check(){
  const key=$('test').value
+ const size=matchKey==='size'
  const selected=selectedSeasons(key==='launch'?launch:full,scope,true)
- const {rows,blocks,adjusted,rawGap}=chapterCheck(selected,key)
+ const {rows,blocks,adjusted,rawGap}=chapterCheck(selected,key,size)
+ const used=sum(blocks.map(b=>b.seasons.length))
+ const high=sum(blocks.map(b=>b.a.length))
  const notes={
-  default:blocks.length===3?'Counting each boss once, the 2+ group led in all three comparable chapters.':'Only two seasons here had multiple distinct bosses offering both rewards.',
+  default:size?'Only seasons with the same total number of bosses are compared.':'Seasons with multiple bosses offering both rewards scored higher in every chapter where I could compare the two groups.',
   midas:'This leaves out Top Secret, the highest-rated season.',
-  launch:'Only bosses present on day one count. Ratings still cover the whole season.',
+  launch:size?'Only Splashdown and Last Resort qualified in these groups. Both five-boss launches lacked a comparison.':'Only day-one bosses count. The scores still cover entire seasons.',
   copies:'Counting each Highcard location separately moves MEGA and Wilds into the 2+ group.',
   garage:'Counting a locked vehicle as a vault moves Wrecked into the 2+ group.',
-  any:'A single boss offering both rewards is enough to qualify.'
+  any:'Here, even one boss with both rewards puts a season in the gold group.'
  }
-
+ if(size&&blocks.length===1)notes[key]='Only seasons with '+blocks[0].c+' bosses have both reward groups in this selection.'
+ if(size&&key==='default'&&blocks.length>1)notes.default='The gap held for both three- and four-boss seasons. No other roster size had both reward groups.'
+ const original=selected.some(s=>s.id==='22')
+ $('testTitle').textContent=size?'Was it just more bosses?':original&&key==='default'?'Was it just Chapter 2?':'Does the gap hold within chapters?'
+ if(!size&&key==='default'&&original){
+  const later=compare(rows.filter(s=>s.c!==2)).adjusted
+  notes.default='Three of the five seasons came from Chapter 2. Leave that whole chapter out and the gap is still <strong>'+fixed(later)+' points</strong>, though only two seasons remain in gold.'
+ }
  const points=s=>(s-20)*100/80
- const used=sum(blocks.map(b=>b.seasons.length))
  const [l,r,criterion]=key==='copies'?['0 or 1 fight','2+ fights','Mythic + vault per fight']:
   key==='garage'?['0 or 1 boss','2+ bosses','Mythic + vault or garage per boss']:
   key==='any'?['None with both','1+ with both']:['0 or 1 with both','2+ with both']
+ const label=c=>size?c+' bosses':'Chapter '+c
+ const mark=(g,offset,tone)=>'<i class="key '+tone+'" style="left:'+offset+'%"><span>'+fixed(score(g))+'</span></i>'
  $('dumbbells').innerHTML='<div class="legend"><span><i class="key"></i>'+l+'</span><span><i class="key hi"></i>'+r+'</span></div>'+blocks.map(({c,a,b,d},i)=>{
   const x=points(score(a)),y=points(score(b))
-  return '<button data-i="'+i+'" class="bell" aria-label="Chapter '+c+', '+l+' '+fixed(score(b))+', '+r+' '+fixed(score(a))+'. Show seasons"><span>Chapter '+c+'</span><span class="line" style="--lo:'+Math.min(x,y)+'%;--gap:'+Math.abs(x-y)+'%;--start:'+y+'%;--run:'+(x-y)+'%;--pivot:'+(x<y?'right':'left')+'"><i class="key" style="left:'+y+'%"></i><i class="key hi" style="left:'+x+'%"></i></span><b>'+signed(d)+'</b></button>'
- }).join('')+'<div class="bell axisRow"><span class="axis">'+[20,40,60,80,100].map(n=>'<span>'+n+'</span>').join('')+'</span></div><p class="miniCaption">'+(criterion?criterion+' · ':'')+'Average season rating out of 100</p>'
+  return '<button data-i="'+i+'" class="bell" aria-label="'+label(c)+', '+l+' '+fixed(score(b))+' for '+count(b.length)+', '+r+' '+fixed(score(a))+' for '+count(a.length)+', gap '+signed(d)+'. Show seasons"><span>'+label(c)+'<span class="sample"><span>'+b.length+'</span> vs <span>'+a.length+'</span></span></span><span class="line" style="--lo:'+Math.min(x,y)+'%;--gap:'+Math.abs(x-y)+'%;--start:'+y+'%;--run:'+(x-y)+'%;--pivot:'+(x<y?'right':'left')+'">'+mark(b,y,'lo')+mark(a,x,'hi')+'</span><b>'+signed(d)+'</b></button>'
+ }).join('')+'<div class="bell axisRow"><span class="axis">'+[20,40,60,80,100].map(n=>'<span>'+n+'</span>').join('')+'</span></div><p class="miniCaption">'+(criterion?criterion+' · ':'')+'Mean rating out of 100 · Select a row to see the seasons</p>'
  $('dumbbells').onclick=e=>{
   const b=e.target.closest('button')
   if(!b)return
   const g=blocks[b.dataset.i]
-  show('Chapter '+g.c+' · '+signed(g.d)+' points', '<p>'+esc(criterion||$('test').selectedOptions[0].textContent)+'</p>'+[g.a,g.b].map((a,i)=>'<h4>'+(i?l:r)+' · '+fixed(score(a))+' average</h4>'+itemList(a)).join(''))
+  show(label(g.c)+' · '+signed(g.d)+' points', '<p>'+esc(criterion||$('test').selectedOptions[0].textContent)+'</p>'+[g.b,g.a].map((a,i)=>'<h4>'+(i?r:l)+' · '+count(a.length)+' · '+fixed(score(a))+' average</h4>'+itemList(a)).join(''))
   bindItems(g.seasons,()=>b.click())
  }
- const rawNote=fixed(adjusted)===fixed(rawGap)?'':' Raw gap '+signed(rawGap)+'.'
- $('checkInfo').innerHTML='<span class="num">'+signed(adjusted)+' <small>points</small></span><p>'+notes[key]+'</p><span class="small">Adjusted for chapter using '+used+' of '+count(rows.length)+'.'+rawNote+(scoped(full).some(throwback)?' Both throwbacks are excluded.':'')+'</span>'
+ const rawNote=fixed(adjusted)===fixed(rawGap)?'':' The overall gap was '+signed(rawGap)+'.'
+ $('checkInfo').innerHTML='<span class="num">'+signed(adjusted)+' <small>points</small></span><p>'+notes[key]+'</p><span class="small">Matched by '+(size?'boss count':'chapter')+' using '+used+' of '+count(rows.length)+' ('+high+' in gold).'+rawNote+(scoped(full).some(throwback)?' OG and Remix excluded.':'')+'</span>'
 }
+segments('matching','chapter',k=>{matchKey=k;check()})
 $('test').onchange=()=>{check();resetViewAfterClick(document.querySelector('.check'))}
 function drawTypes(){
  const rows=scoped(full).filter(s=>s.names.length)
@@ -1256,37 +1479,78 @@ function drawTypes(){
  $('typeSub').textContent='All '+rows.length+' seasons with bosses, regardless of how many offered both rewards.'
  bars('types',['Originals only','Other crossovers','Crossover + both rewards'].map((t,i)=>[t,rows.filter(s=>type(s)===i),['','purple','win'][i]]))
 }
+function drawGrid(cells,labels){
+ const columns=['0 or 1','2+']
+ const plot=$('allSeasons')
+ plot.innerHTML='<table class="crossGrid"><caption>Bosses with both rewards</caption>'+
+ '<thead><tr><td></td>'+columns.map(text=>'<th scope="col">'+text+'</th>').join('')+'</tr></thead><tbody>'+
+ cells.map((group,i)=>'<tr><th scope="row">'+labels[i]+'</th>'+group.map((rows,j)=>
+  '<td><button type="button" class="combo" data-i="'+i+'" data-j="'+j+'" aria-label="'+labels[i]+', '+columns[j]+' with both rewards, '+fixed(score(rows))+' average for '+count(rows.length)+'. Show seasons"><strong class="value">'+fixed(score(rows))+'</strong><span class="small">'+count(rows.length)+'</span></button></td>'
+ ).join('')+'</tr>').join('')+'</tbody></table><div class="gridFoot">Average rating out of 100 · Select a score to see the seasons</div>'
+ plot.onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  const {i,j}=b.dataset
+  list(labels[i]+' · '+columns[j]+' with both rewards',cells[i][j])
+ }
+}
+function drawMeans(id,guests,others,difference,labels,caption){
+ const broad=id==='allVersus'
+ const groups=[guests,others]
+ const buttons=groups.map((a,i)=>'<button data-i="'+i+'"><span class="tag">'+labels[i]+'</span><span class="num">'+fixed(score(a),broad?1:2)+'</span><span class="small">'+count(a.length)+'</span></button>').join('')
+ $(id).innerHTML='<div class="match'+(broad?' overall':'')+'">'+buttons+(broad?'<div class="diff"><span class="tag">Gap</span><span class="num">'+signed(difference)+'</span><span class="small">points</span></div>':'')+'</div>'
+ $(id).onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  const i=Number(b.dataset.i)
+  list(labels[i],groups[i],false,caption)
+ }
+}
+function allCrossovers(){
+ const {guests,others,difference,cells}=crossoverGrid(scoped(full))
+ const labels=['Crossover','No crossover']
+ drawGrid(cells,labels)
+ drawMeans('allVersus',guests,others,difference,labels,'Any crossover boss, regardless of loot.')
+ const [lo,hi]=cells[1]
+ const names=hi.map(s=>s.title).join(' and ')
+ $('gridStory').innerHTML='Among seasons with only Fortnite originals, the reward gap was <strong>'+fixed(gap(hi,lo))+' points</strong>.'
+ $('gridNote').textContent='Of those '+others.length+' seasons, only '+names+' had multiple bosses offering both rewards.'
+}
 function timing(key){
  timeKey=key
  const data=scoped(full)
  const remix=data.some(s=>s.id==='RM')
  $('fictionChoice').hidden=!remix||key!=='full'
  const rule=key==='full'&&remix&&$('fiction').checked?'fiction':key
- const {rows,guests,others,difference}=crossoverTest(data,rule)
+ const results={}
+ for(const b of $('timing').querySelectorAll('button')){
+  const k=b.dataset.v
+  const t=results[k]=crossoverTest(data,k==='full'&&rule==='fiction'?'fiction':k)
+  b.querySelector('b').textContent=signed(t.difference)
+  b.querySelector('small').textContent=t.guests.length+' vs '+t.others.length+' seasons'
+  b.setAttribute('aria-label',b.firstElementChild.textContent+', '+signed(t.difference)+' points, '+count(t.guests.length)+' with a qualifying guest vs '+count(t.others.length)+' without')
+ }
+ const {rows,guests,others,difference}=results[key]
  const few=rows.length===2
  const labels=rule==='fiction'?['Fictional IP','No fictional IP']:['Crossover','No crossover']
  const caption=rule==='guests'?'Full-season eligibility. Only guests present at launch count.':rule==='launch'?'Launch rosters only.':rule==='fiction'?'Only fictional guests count as crossovers.':'Full-season rosters.'
+ $('arrivalTitle').textContent=few?'Did the timing matter?':'Then I checked the launch rosters.'
+ $('arrivalStory').innerHTML=few?'Only Underground and Last Resort had multiple bosses with both rewards. Both qualified from day one.':'Among the '+words(results.full.rows.length)+' seasons with multiple bosses offering both rewards, crossovers looked like a stronger bet. But <strong>Deadpool</strong> joined in week seven, and <strong>Iron Man</strong> arrived late too.'
  const story={
-  full:!remix?'All three crossover seasons outranked both seasons with Fortnite originals. Including Remix narrows the gap to <strong>+10.7</strong>.':'Remix scored 77.0. Leave it out and the full-season gap grows to <strong>+12.4</strong>.',
+  full:!remix?'The top three each had a guest with both rewards. At launch, Top Secret had only originals and Nexus War had just one boss with both rewards.':'Remix scored 77.0. Leave it out and the full-season gap grows to <strong>+12.4</strong>.',
   fiction:'Remix moves to the comparison group because its guests were musicians.',
-  guests:'Deadpool joined late, so <strong>Top Secret</strong> moves out of the crossover group. Doctor Doom was in Nexus War from day one.',
-  launch:'Two bosses must qualify on day one. Deadpool joined late, so Top Secret switches sides. Without Iron Man, Nexus War drops out.'
+  guests:'Keep the same seasons but count only guests present at launch. Deadpool joined late, so <strong>Top Secret</strong> switches sides.',
+  launch:'Now every boss has to be there on day one. Nexus War drops out because only Doctor Doom qualified before Iron Man arrived.'
  }
  const more={
-  full:remix?'Only two crossover seasons qualify at launch.':'At launch, only Underground qualifies with a crossover. One season can’t tell us whether crossovers help.',
+  full:remix?'Only two seasons qualified with a guest at launch.':'Of the four seasons that qualified at launch, only Underground had a guest offering both. One season can’t establish a crossover advantage.',
   fiction:'Excluding Remix entirely leaves three crossover seasons and two others.',
-  guests:'The same '+count(rows.length)+' keep their original scores.',
-  launch:remix?'Just two crossover seasons remain.':'Underground is the only crossover season left. One case can’t tell us whether crossovers help.'
+  guests:'Doctor Doom was already in Nexus War. The season stays in the crossover group.',
+  launch:remix?'Just two crossover seasons remain.':'That leaves Peter Griffin in Underground against three seasons with Fortnite originals.'
  }
- $('crossStory').innerHTML=few?'Only two seasons qualify here. Peter Griffin puts <strong>Underground</strong> on the crossover side.':story[rule]
+ $('crossStory').innerHTML=few?'Peter Griffin puts <strong>Underground</strong> on the crossover side.':story[rule]
  $('crossNote').textContent=few?'One season per group is too little to isolate a crossover effect.':more[rule]
- $('versus').innerHTML='<div class="match">'+[guests,others].map((a,i)=>'<button data-i="'+i+'"><span class="tag">'+labels[i]+'</span><span class="num">'+fixed(score(a),2)+'</span><span class="small">'+count(a.length)+'</span></button>').join('')+'<div class="diff"><span class="tag">Gap</span><span class="num">'+signed(difference)+'</span><span class="small">points</span></div></div>'
- $('versus').onclick=e=>{
-  const b=e.target.closest('button')
-  if(!b)return
-  const i=Number(b.dataset.i)
-  list(labels[i],[guests,others][i],false,caption)
- }
+ drawMeans('versus',guests,others,difference,labels,caption)
  const ranked=rows.slice().sort(sortScore)
  $('ipSeasons').innerHTML=ranked.map(s=>{
   const name=s.ip.length?s.ip.join(' + '):rule==='fiction'?'No fictional guest':rule==='guests'?'No guest at launch':'Fortnite originals'
@@ -1300,7 +1564,7 @@ function timing(key){
 $('fiction').onchange=()=>timing(timeKey)
 
 segments('timing','full',timing)
-$('timing').addEventListener('click',()=>resetViewAfterClick(document.querySelector('.reveal')))
+$('timing').addEventListener('click',()=>resetViewAfterClick($('rosterCheck')))
 $('mode').addEventListener('click',()=>resetViewAfterClick(document.querySelector('.mainPlot')))
 function show(title,html) {
  $('dialogTitle').textContent=title
@@ -1378,7 +1642,7 @@ document.addEventListener('click',e=>{
  else if(b.hasAttribute('data-csv'))download()
 })
 
-let view='timeline', focusId='22',metric='all'
+let view='timeline', focusId='31',metric='all'
 const relative=()=>$('relative').checked
 const chapterView=()=>relative()||view==='matrix'
 const getData=()=>selectedSeasons($('roster').value==='launch'?launch:full,scope,chapterView())
@@ -1408,6 +1672,9 @@ function drawMatrix(data){
 function drawExplorer(){
  const data=getData()
  const rel=relative()
+ const flipped=data.find(s=>s.id==='31')
+ $('counterexample').hidden=!flipped||rel||view==='matrix'||flipped.launch||!data.some(s=>s.id==='23')
+ $('counterexample').innerHTML='<strong>Flipped</strong> scored 76.2, ahead of Splashdown and Last Resort, even though only one boss, Gunnar, offered both rewards.'
  const selectedCount=chapterView()?scoped(full).length:data.length
  const skipReturns=selectedCount>data.length
  $('shown').textContent = (skipReturns?data.length+' of ':'')+count(selectedCount)+' · '+fixed(score(data))+' average rating'
@@ -1474,6 +1741,7 @@ $('exportView').onclick=()=>{
 
 function updateRange(value,origin){
  scope=value
+ omitMidas=false
  for(const key of scopeInputs)$(key).value=scope
  $('fiction').checked=false
  const ids=new Set(scoped(full).map(s=>s.id))
@@ -1483,6 +1751,7 @@ function updateRange(value,origin){
  plotMain(mainKey)
  check()
  drawTypes()
+ allCrossovers()
  timing(timeKey)
  drawExplorer()
  if(origin==='exploreRange')revealExplorer()
@@ -1874,11 +2143,30 @@ let still=reduced.matches||!!navigator.connection?.saveData
 let ticking=false,requested=-1,shown=-1,sequence='',sourceURL=''
 const scenes=Array.from(document.querySelectorAll('.filmPanel'))
 const navLinks=Array.from(document.querySelectorAll('header nav a'))
+const jump=document.getElementById('jump')
+const navigation=document.getElementById('sections')
+const toggleMenu=open=>{
+ jump.setAttribute('aria-expanded',String(open))
+ navigation.classList.toggle('expanded',open)
+}
+jump.onclick=()=>toggleMenu(!navigation.classList.contains('expanded'))
+document.addEventListener('click',e=>{if(!jump.contains(e.target))toggleMenu(false)})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&navigation.classList.contains('expanded')){toggleMenu(false);jump.focus()}
+})
+document.querySelector('header').addEventListener('focusout',e=>{
+ if(!e.currentTarget.contains(e.relatedTarget))toggleMenu(false)
+})
 let active=null
 function setActive(id){
  if(id===active)return
  active=id
- navLinks.forEach(link=>link.classList.toggle('active',link.hash==='#'+id))
+ navLinks.forEach(link=>{
+  const current=link.hash==='#'+id
+  link.classList.toggle('active',current)
+  if(current)link.setAttribute('aria-current','location')
+  else link.removeAttribute('aria-current')
+ })
 }
 // The opening and the headline use full-size stills from the same camera poses as the clip.
 const openPoster=document.querySelector('.openPoster')
@@ -1974,7 +2262,7 @@ const ambient=new IntersectionObserver(entries=>{
  for(const entry of entries)entry.target.classList.toggle('inView',entry.isIntersecting)
 })
 for(const section of [opening,...beats])ambient.observe(section)
-const watched=['#barsMain','#dumbbells','#ipSeasons','#types','#timeline','#heatmap']
+const watched=['#barsMain','#dumbbells','#allSeasons','#timing','#ipSeasons','#types','#timeline','#heatmap']
 const chartBoxes=new Map()
 const put=(el,key,x)=>{
  const n=x.toFixed(4)
@@ -1987,7 +2275,7 @@ function refreshCharts(){
   if(!el)continue
   chartBoxes.set(el,{
    fork:el.querySelector('.rewardFork'),
-   rows:[...el.querySelectorAll('.barRow,.bell:not(.axisRow),.ipRow,.col,.matrix tbody td')],
+   rows:[...el.querySelectorAll('.barRow,.bell:not(.axisRow),.ipRow,.combo,.col,.matrix tbody td,#timing button')],
    paths:[...el.querySelectorAll('.routes path')],nodes:[...el.querySelectorAll('.yieldNode')]
   })
  }
@@ -1997,7 +2285,7 @@ function charts(h){
  for(const [el,graph] of chartBoxes){
   const {top,height}=graph.rect
   if(!height)continue
-  const ready=still||el.contains(document.activeElement)
+  const ready=still||el.contains(document.activeElement)||el.closest('.mainPlot,.check,.filmPanel')?.contains(document.activeElement)
   const span=graph.fork?Math.min(h*.44,375,height*.95):Math.min(h*.49,430,Math.max(165,height*.95))
   const z=ready?1:clamp((h*.975-top)/span)
   if(graph.last===z)continue
@@ -2018,7 +2306,7 @@ function charts(h){
   }
  }
 }
-const stories=[...document.querySelectorAll('.story,.checkInfo,#versus,#crossStory,#crossNote,.takeaway')]
+const stories=[...document.querySelectorAll('.story,.checkInfo,#allVersus,#gridStory,#gridNote,#arrivalTitle,#arrivalStory,#versus,#crossStory,#crossNote,.takeaway')]
 // Keep native scrolling and chart interaction immediate. Each wheel delta moves
 // the camera over a short time window. Follow smooth input with a shorter delay,
 // discard residual momentum on reversals, and never invent or blend video frames.
@@ -2145,6 +2433,7 @@ function draw(){
   put(story,'--text',still?1:smooth(ratio,.04,.96))
   if(story.classList.contains('takeaway'))put(story,'--second',still?1:smooth(ratio,.49,1))
  }
+ if(current==='findings'&&positions[1].top<h*.44)current='chapters'
  setActive(current)
  charts(h)
 }
@@ -2168,7 +2457,7 @@ window.addEventListener('scroll',sync,{passive:true})
 window.addEventListener('resize',layout)
 new ResizeObserver(sync).observe(document.body)
 const observer=new MutationObserver(refreshCharts)
-for(const id of ['barsMain','dumbbells','ipSeasons','types','explorer'])observer.observe(document.getElementById(id),{childList:true,subtree:id==='explorer'})
+for(const id of ['barsMain','dumbbells','allSeasons','ipSeasons','types','explorer'])observer.observe(document.getElementById(id),{childList:true,subtree:id==='explorer'})
 document.addEventListener('focusin',sync)
 document.addEventListener('focusout',sync)
 refreshCharts()
