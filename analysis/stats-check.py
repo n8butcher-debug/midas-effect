@@ -141,7 +141,24 @@ launch_eligible = [r for r in first_day if multi(r)]
 
 print("Main analysis excluding OG and Chapter 2 Remix")
 print("Each season counts once. A qualifying boss awards a Mythic and vault access.")
-print("Compare seasons with 2+ qualifying bosses against other seasons with bosses.")
+
+without_top = [r for r in regular if r["id"] != "C2S2"]
+print("\nTwo ways to group the same seasons. Values are average ratings out of 100 (season count).")
+for label, pred in [("Any guest boss vs Fortnite originals only", lambda r: r["guests"]),
+                    ("2+ qualifying bosses vs 0 or 1", multi)]:
+    print(label)
+    for sample, rows in [("All", regular), ("Without Top Secret", without_top)]:
+        a, b = split(rows, pred)
+        x, y = mean(ratings(a)), mean(ratings(b))
+        print(f"  {sample:<18} n={len(rows)}   {x:.1f} ({len(a)}) vs {y:.1f} ({len(b)})   gap {x-y:+.1f} points")
+
+print("\nAverage rating by number of qualifying bosses over the full season")
+for n in (0, 1, 2):
+    group = [r for r in regular if min(r["rewards"], 2) == n]
+    label = "2+" if n == 2 else str(n)
+    print(f"  {label:>2}   {mean(ratings(group)):.1f} ({len(group)} seasons)")
+
+print("\nCompare seasons with 2+ qualifying bosses against other seasons with bosses.")
 summary(regular, multi, "Full season")
 summary(first_day, multi, "Launch roster")
 print("  Qualifying bosses in the higher-count launch group", sorted(r["rewards"] for r in launch_eligible))
@@ -196,7 +213,7 @@ summary(eligible, lambda r: crossover(launch_rows[r["id"]]), "Launch guests on t
 summary(launch_eligible, crossover, "Launch rosters")
 
 print("\nFull-season checks excluding OG and Remix")
-summary([r for r in regular if r["id"] != "C2S2"], multi, "Without Top Secret")
+summary(without_top, multi, "Without Top Secret")
 summary([r for r in regular if r["chapter"] != 2], multi, "Without Chapter 2")
 for block in chapters(regular):
     summary(block, multi, f'  Chapter {block[0]["chapter"]}')

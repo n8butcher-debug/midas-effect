@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Midas Effect — Do great bosses make better Fortnite seasons?</title>
 <meta name="theme-color" content="#031424">
-<meta name="description" content="Do great bosses make better Fortnite seasons? I looked at 43 seasons of player ratings and found a clue in what Midas and Deadpool both gave players.">
+<meta name="description" content="I compared 43 seasons of Fortnite.GG player ratings. Seasons with crossover bosses scored 3.1 points higher on average. Grouping seasons by boss rewards revealed a larger gap.">
 <meta name="author" content="Nathan Butcher">
 <link rel="canonical" href="https://n8butcher-debug.github.io/midas-effect/">
 <meta property="og:url" content="https://n8butcher-debug.github.io/midas-effect/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Midas Effect | Fortnite Season Ratings">
-<meta property="og:description" content="Do great bosses make better Fortnite seasons? I looked at 43 seasons of player ratings and found a clue in what Midas and Deadpool both gave players.">
+<meta property="og:description" content="I compared 43 seasons of Fortnite.GG player ratings. Seasons with crossover bosses scored 3.1 points higher on average. Grouping seasons by boss rewards revealed a larger gap.">
 <meta property="og:image" content="https://n8butcher-debug.github.io/midas-effect/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -721,7 +721,7 @@ footer .row{align-items:flex-start;flex-direction:column}
 .film .yieldNode .value{color:var(--tone)}
 .film .yieldNode:before{box-shadow:0 0 15px 3px var(--tone)}
 .film .yieldNode:hover{box-shadow:0 0 0 1px var(--tone)}
-.film #findings .intro{min-height:62svh}
+.film #rewards .intro{min-height:62svh}
 .film #findings .check{margin-top:11svh;padding:clamp(30px,4.8vw,78px) 0;border-top:1px solid var(--line)}
 .film #findings .checkBody{margin-top:clamp(27px,4.5vw,66px)}
 .film #chapters h3{font-size:clamp(1.9rem,3.6vw,3.45rem)}
@@ -763,7 +763,7 @@ footer .row{align-items:flex-start;flex-direction:column}
  .film #crossovers .filmPanel,.film #seasons .filmPanel{min-height:74svh}
 }
 @media(max-width:760px){
- .film #findings .intro{min-height:auto}
+ .film #rewards .intro{min-height:auto}
  .film #findings .check{padding-block:34px;margin-top:9svh}
  .film #findings .checkBody{margin-top:22px}
  .film #chapters .bell:not(.axisRow){min-height:51px}
@@ -963,7 +963,7 @@ footer .row{align-items:flex-start;flex-direction:column}
  #filmResult a{margin-top:4px}
 }
 
-/* The four-player story stays on the main path. The checks open below it. */
+/* Keep the main comparisons visible. Secondary checks open beneath the recommendation. */
 #filmTitle p{max-width:min(34vw,438px);text-wrap:pretty}
 #filmTitle .question{font-weight:700;color:white;font-size:clamp(1.45rem,2.25vw,2.35rem);line-height:1.2;text-wrap:balance;max-width:min(38vw,535px)}
 #filmTitle .question+p,#filmResult p+p{margin-top:15px}
@@ -971,7 +971,7 @@ footer .row{align-items:flex-start;flex-direction:column}
 #filmTitle .filmActions{margin-top:clamp(23px,3.6vh,42px)}
 #filmResult p{max-width:min(36vw,430px)}
 #filmResult p,#filmTitle p{line-height:1.42}
-.film #findings .intro,.film #crossovers .featured{min-height:70svh}
+.film #rewards .intro,.film #crossovers .featured{min-height:70svh}
 .film #findings .wrap,.film #crossovers .wrap{margin-bottom:8svh}
 .film #recommendation .wrap{border-top:1px solid var(--line);min-height:88svh;padding-block:7svh}
 .film #recommendation .takeaway h2{font-size:clamp(2.15rem,3.82vw,4rem);text-wrap:balance}
@@ -1024,7 +1024,7 @@ footer .row{align-items:flex-start;flex-direction:column}
  #filmResult strong{font-size:min(15vw,8svh)}
 }
 @media(max-width:760px){
- .film #findings .intro,.film #crossovers .featured,.film #crossovers .filmPanel{min-height:auto}
+ .film #rewards .intro,.film #crossovers .featured,.film #crossovers .filmPanel{min-height:auto}
  .film #recommendation .wrap{gap:0;padding-block:3svh 8svh;min-height:auto}
  .film #recommendation .payoff{font-size:1.02rem}
  .film #recommendation .takeaway h2{font-size:clamp(2rem,8.45vw,3.35rem)}
@@ -1058,6 +1058,71 @@ footer .row{align-items:flex-start;flex-direction:column}
  #filmResult{background:linear-gradient(to top,#040915 5%,#040915ba 49%,#04091573 68%,transparent 86%)}
  #filmTitle h1{text-shadow:0 3px 6px #020e1b,0 5px 28px #020e1b}
 }
+/* Follow the same rating scale through the first comparison and rankings. */
+.film :is(#rewards,#without){background:none;padding:0;scroll-margin-top:85px}
+.film #rewards .wrap,.film #without .wrap{margin-bottom:8svh}
+.film .openingTest,.film .stress{min-height:66svh}
+.film :is(.openingTest,.intro,.featured,.stress) .story h2{font-size:clamp(2.25rem,3.7vw,3.8rem);text-wrap:balance}
+.film .head nav{gap:clamp(15px,2vw,38px)}
+.film #filmResult strong{font-size:clamp(3rem,6.7vw,7.2rem)}
+.film :is(.plotKey,.dotLabel,.swarmAxis,.diffRow){font-variant-numeric:tabular-nums}
+.plotKey{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:.9rem;margin:24px 0}
+.plotKey span{display:flex;align-items:center;gap:8px}
+.plotKey i{display:inline-block;border-radius:50%;background:var(--aqua);width:12px;height:12px}
+.plotKey span+span i{height:18px;width:3px;border-radius:0;background:var(--gold)}
+.dotGroup{display:block;width:100%;padding:15px 0 5px;border-top:1px solid var(--line)}
+.dotLabel{font-weight:700;text-align:left}
+.dotLabel .value{color:var(--gold);font-size:2.2rem;opacity:var(--readout,1)}
+.dotLabel .small{font-size:.9rem}
+.dotGroup:hover .dotLabel>span:first-child,.diffRow:hover>span:first-child{text-decoration:underline;text-underline-offset:4px}
+.swarm,.swarmAxis{margin:0 14px}
+.swarm{display:block;height:108px;position:relative;background:linear-gradient(90deg,#a6c9f027 1px,transparent 1px) left center / calc(100% / 7) 76% repeat-x}
+.swarm:before{position:absolute;content:"";inset:50% 0 auto;height:1px;background:#afd6ed52}
+.swarm:after{position:absolute;content:"";right:0;top:12%;height:76%;width:1px;background:#a6c9f027}
+.swarm i{position:absolute;background:var(--aqua);border:1px solid #06172a;border-radius:50%;width:14px;height:14px;box-shadow:0 0 9px #56dfff4d;top:calc(50% + var(--y));left:var(--x);transform:translate(-50%,-50%) scale(var(--growth,1));opacity:var(--growth,1)}
+.dotGroup:hover .swarm i{box-shadow:0 0 9px #72f3ff9c}
+.avgTick{position:absolute;top:10%;height:80%;width:3px;background:var(--gold);transform:translateX(-50%) scaleY(var(--growth,1));box-shadow:0 0 10px #ffbc1770}
+.swarmAxis{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);line-height:1}
+.swarmAxis span{width:0;display:flex;justify-content:center}
+.distribution .plotFoot{margin-top:23px;border-top:1px solid var(--line);padding-top:15px;flex-wrap:wrap}
+.pair{border-top:1px solid var(--line);margin-top:25px;padding-top:20px}
+.pair h4{font-size:1.05rem;line-height:1.4;margin:0 0 14px;text-wrap:pretty}
+.diffRow{display:grid;grid-template-columns:105px minmax(0,1fr) 72px;align-items:center;gap:17px;width:100%;padding:10px 0;font-size:.95rem;color:#d0e2ef}
+.gapTrack{position:relative;display:block;height:23px;background:#ffffff12}
+.gapTrack:before{content:"";position:absolute;left:var(--zero);bottom:-4px;top:-4px;background:#d8efff82;width:1px}
+.diffRow .fill{border-radius:0 3px 3px 0}
+.diffRow .value{font-size:1.85rem;opacity:var(--readout,1)}
+.diffRow.win>span:first-child{color:white}
+.paired>.small{font-size:.91rem;border-top:1px solid var(--line);padding-top:18px;margin-top:18px;line-height:1.5}
+.film .leaderboard h3,.film .distribution h3,.film .paired h3{font-size:clamp(1.45rem,2vw,1.75rem)}
+.film #recommendation .takeaway h2{font-size:clamp(2.1rem,3.5vw,3.65rem)}
+.film #recommendation .takeaway p:last-child{font-size:1rem;line-height:1.5;color:var(--muted)}
+@media(max-width:1100px){
+ .film :is(.openingTest,.intro,.featured,.stress) .story h2{font-size:clamp(2rem,3.93vw,2.7rem)}
+}
+@media(max-aspect-ratio:97/100){
+ .film #filmResult strong{font-size:min(12.8vw,7.3svh)}
+}
+@media(max-height:540px) and (min-aspect-ratio:1/1){
+ .film #filmResult strong{font-size:10.5svh}
+}
+@media(max-width:760px){
+ .film .openingTest,.film .stress,.film #rewards .intro{min-height:auto}
+ .film .head nav{gap:0}
+ .film :is(.openingTest,.intro,.featured,.stress) .story h2,.film #recommendation .takeaway h2{font-size:clamp(1.96rem,8vw,2.85rem)}
+ .film .filmPanel{margin-bottom:10svh}
+ .diffRow{grid-template-columns:82px minmax(0,1fr) 56px;gap:10px;font-size:.84rem}
+ .diffRow .value{font-size:1.49rem}
+ .pair h4{font-size:.96rem}
+ .plotKey{font-size:.82rem;gap:14px}
+ .swarm i{width:12px;height:12px}
+ .dotLabel .value{font-size:1.85rem}
+ .film .distribution .plotFoot,.paired>.small{font-size:.82rem;line-height:1.45}
+}
+@media(max-width:500px){
+ .film :is(.distribution,.paired,.leaderboard) .plotHead{display:flex;flex-wrap:wrap}
+ .film :is(.distribution,.paired,.leaderboard) :is(.selectWrap,select){width:100%}
+}
 
 </style>
 </head>
@@ -1076,7 +1141,7 @@ footer .row{align-items:flex-start;flex-direction:column}
 <header><div id="filmLine"></div><div class="wrap head">
 <a class="brand" href="#top" aria-label="The Midas Effect"><svg><use href="#card"/></svg><span>The Midas Effect</span></a>
 <button id="jump" aria-controls="sections" aria-expanded="false">Jump to</button>
-<nav id="sections" aria-label="Main"><a href="#findings">Rewards</a><a href="#crossovers">Crossovers</a><a href="#recommendation">My take</a><a href="#evidence">Explore the data</a></nav>
+<nav id="sections" aria-label="Main"><a href="#findings">Crossovers</a><a href="#rewards">Rewards</a><a href="#crossovers">Rankings</a><a href="#without">Without #1</a><a href="#recommendation">My take</a><a href="#evidence">Explore</a></nav>
 <button id="motionSwitch" aria-pressed="true">Motion on</button>
 </div></header>
 <main>
@@ -1087,14 +1152,14 @@ footer .row{align-items:flex-start;flex-direction:column}
 <div id="filmTitle">
 <h1>The Midas<br><em>Effect</em></h1>
 <p class="question">Do great bosses make better Fortnite seasons?</p>
-<p>In Fortnite, you can fight powerful enemies called bosses. The rewards change from season to season.</p>
+<p>I used player ratings for 43 seasons to see which boss designs Epic Games should bring back.</p>
 <div class="filmActions"><a class="unlock" href="#reveal"><span aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6.5" y="2.5" width="15" height="23" rx="7.5"/><path d="M14 8v4"/></svg></span> Scroll to unlock</a><a href="#findings">Skip to charts</a></div>
 </div>
 <div id="filmResult">
-<strong>My bet was<br>on Deadpool.</strong>
-<p>I thought seasons with famous guest bosses would score higher. Marvel’s Deadpool was in the highest-rated season on Fortnite.GG.</p>
-<p>So was Midas, a Fortnite original. Beat either boss and you got his signature weapon and a key to a vault full of gear.</p>
-<a href="#findings">Compare the seasons</a>
+<strong>The crossover<br>hypothesis</strong>
+<p>A new Fortnite season can change the map, weapons and bosses. Bosses are powerful enemies that offer rare rewards.</p>
+<p>I expected seasons with guest bosses like Marvel’s Deadpool to earn higher ratings than seasons with only Fortnite originals.</p>
+<a href="#findings">See the first comparison</a>
 </div>
 </div>
 </div>
@@ -1103,17 +1168,35 @@ footer .row{align-items:flex-start;flex-direction:column}
 
 <section id="findings" class="light">
 <div class="wrap filmPanel">
+<div class="split openingTest">
+<div class="story">
+<h2 id="guestTitle">The crossover gap</h2>
+<p class="stillContext">I expected seasons with guest bosses like Marvel’s Deadpool to earn higher ratings than seasons with only Fortnite originals.</p>
+<p id="sampleInfo"></p>
+<p id="guestStory" aria-live="polite"></p>
+<p class="aside">Fortnite.GG lets players rate whole seasons. Voting is voluntary. I gave each season equal weight.</p>
+</div>
+<div class="distribution">
+<div class="row plotHead"><h3>Season ratings</h3><label class="selectWrap"><select id="guestRange" aria-label="Seasons for the crossover comparison"></select></label></div>
+<div class="plotKey"><span><i></i>One season</span><span><i></i>Group average</span></div>
+<div id="guestPlot"></div>
+<div class="plotFoot row"><span>Fortnite.GG score out of 100</span><button class="textButton" data-method>Methods &amp; sources</button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="rewards" class="light">
+<div class="wrap filmPanel">
 <div class="split intro">
 <div class="story">
-<h2 id="rewardTitle">What about<br> the rewards?</h2>
-<p class="stillContext">I thought seasons with famous guest bosses would score higher. Marvel’s Deadpool was in the highest-rated season on Fortnite.GG. So was Midas, a Fortnite original. Beat either boss and you got his signature weapon and a key to a vault full of gear.</p>
+<h2 id="rewardTitle">The reward gap</h2>
 <p id="sampleStory"></p>
 <p id="mainInsight" aria-live="polite"></p>
-<p class="aside">Players rated whole seasons. The scores can’t tell us how much the fights mattered compared with the map or other changes.</p>
+<p class="aside" id="ruleNote"></p>
 </div>
 <div class="mainPlot" id="models">
 <div class="row plotHead"><h3>Average rating</h3><label class="selectWrap"><select id="gapRange" aria-label="Seasons for the reward comparison"></select></label></div>
-<div class="segments" id="mode" role="group" aria-label="Boss measure"><button data-v="split">Two groups</button><button data-v="reward">By reward count</button><button data-v="any">All bosses</button></div>
+<div class="segments" id="mode" role="group" aria-label="Boss measure"><button data-v="split">Two groups</button><button data-v="reward">By count</button><button data-v="any">All bosses</button></div>
 <div id="barsMain" class="barplot"></div>
 <div id="gapControl" class="row">
 <span id="gapReadout" aria-live="polite"></span>
@@ -1143,13 +1226,30 @@ footer .row{align-items:flex-start;flex-direction:column}
 </div>
 </div>
 </section>
+<section id="without" class="light">
+<div class="wrap filmPanel">
+<div class="split stress">
+<div class="story">
+<h2 id="stressTitle">Without the top season</h2>
+<p id="stressStory"></p>
+<p id="stressResult" aria-live="polite"></p>
+<p class="aside">These comparisons group the same seasons in two different ways. Neither isolates the effect of changing a boss.</p>
+</div>
+<div class="paired">
+<div class="row plotHead"><h3>Average rating gaps</h3><label class="selectWrap"><select id="stressRange" aria-label="Seasons for the sensitivity check"></select></label></div>
+<div id="gapPairs"></div>
+<p class="small">Differences in rating points. Select a bar to see both groups.</p>
+</div>
+</div>
+</div>
+</section>
 <section id="recommendation">
 <div class="wrap filmPanel">
 <div class="takeaway">
-<h2>More bosses<em>like Midas.</em></h2>
-<p>I’d have Epic Games launch each season with several bosses who each offer a signature item and a vault full of gear.</p>
-<p>I’d keep the crossovers, too. If I beat Deadpool, I want his pistols.</p>
-<p class="payoff">The vault gives the rest of my squad <strong>a reason to join the fight.</strong></p>
+<h2>My recommendation<em>to Epic Games</em></h2>
+<p>I’d prioritize the rewards. Launch each season with several bosses offering a signature Mythic and vault access. Give crossover bosses that same combination.</p>
+<p class="payoff" id="launchTake"></p>
+<p>The ratings cover entire seasons. A new map or a change to the weapons could also explain the difference.</p>
 </div>
 <div aria-hidden="true" class="rewardStage">
 <span class="prop base" style="left:10.677083333333334%;top:56.13496932515337%;width:78.64583333333333%;height:39.263803680981596%"><img loading="lazy" decoding="async" alt="" data-cols="4" data-rows="6" style="width:400%;height:600%" src="../cuts/base.webp?v=510792"></span><span class="prop card" style="left:47.135416666666664%;top:20.245398773006134%;width:46.09375%;height:50%"><img loading="lazy" decoding="async" alt="" data-cols="4" data-rows="6" style="width:400%;height:600%" src="../cuts/card.webp?v=516388"></span><span class="prop blade" style="left:10.416666666666666%;top:2.7607361963190185%;width:38.541666666666664%;height:63.80368098159509%"><img loading="lazy" decoding="async" alt="" data-cols="6" data-rows="4" style="width:600%;height:400%" src="../cuts/blade.webp?v=630182"></span>
@@ -1181,7 +1281,7 @@ footer .row{align-items:flex-start;flex-direction:column}
 </div>
 </details>
 <details class="moreData dark" id="crossoverDetails">
-<summary>How did seasons with any guest boss compare?</summary>
+<summary>Did the reward pattern hold in seasons without guest bosses?</summary>
 <div class="reveal" id="allCross">
 <div class="revealText" aria-live="polite">
 <div id="allVersus"></div>
@@ -1253,11 +1353,12 @@ footer .row{align-items:flex-start;flex-direction:column}
 <details open><summary>What the ratings measure</summary>
 <p>Each completed season counts once. I used the <a target="_blank" rel="noopener" href="https://fortnite.gg/rankings/seasons?sort=date">Fortnite.GG community rating</a> out of 100 on December 26, 2026. Players choose to vote and rate whole seasons. An 82 doesn’t mean 82% of players were satisfied.</p>
 <p>Of 43 finished seasons, 31 had named bosses. OG had none. Setting aside Chapter 2 Remix leaves 30. The five seasons with at least two bosses offering both rewards averaged 78.8. The other 25 averaged 60.4. Their average shares of votes in the two positive categories were about 76.5% and 53.7%, using rounded vote counts.</p>
-<p>I repeated the comparison 30 times, leaving out a different season each time. The gap ranged from 15.6 points without Top Secret to 20.7 without Last Resort. This range measures how much a single season matters. The full CSV also includes Infinite, still in progress at the time.</p></details>
+<p>I compared the same 30 seasons a second way. The 16 with any crossover boss averaged 64.9 against 61.8 for the 14 with only Fortnite originals. Excluding Top Secret leaves 15 versus 14 and a 1.4-point gap. The groups overlap across comparisons, so these gaps do not estimate separate effects.</p>
+<p>I repeated the reward comparison 30 times, leaving out a different season each time. The gap ranged from 15.6 points without Top Secret to 20.7 without Last Resort. This range measures how much a single season matters. The full CSV also includes Infinite, still in progress at the time.</p></details>
 <details><summary>Why exclude OG and Chapter 2 Remix?</summary>
 <p><a href="https://www.fortnite.com/news/fortnite-og-drop-back-into-battle-royale-chapter-1" target="_blank" rel="noopener">OG</a> revisited Chapter 1’s island. <a href="https://www.fortnite.com/news/fortnite-chapter-2-remix-run-it-back-with-snoop-eminem-ice-spice-and-juice-wrld-in-battle-royale" target="_blank" rel="noopener">Remix</a> brought back Chapter 2 locations and loot. Both are unusual by design. I made this exclusion after reviewing the data.</p>
 <p>Choose “All seasons” to include both in raw scores. The chapter comparisons always omit both. OG had no bosses. Remix scored 77.0 and had several crossover bosses offering both rewards. Including it changes the reward gap from +18.4 to +18.1 and the crossover gap from +12.4 to +10.7.</p>
-<p>Only the season range updates all three sections. Removing Midas in the first chart changes just that chart. The explorer’s roster and chapter controls apply to the explorer alone.</p></details>
+<p>The season range updates every comparison and the explorer. The button to remove Midas in the rewards chart changes only that chart. The separate “Without #1” comparison drops the highest-rated season in the selected range from both calculations. The explorer’s roster and chapter controls apply to the explorer alone.</p></details>
 <details><summary>What changes on day one?</summary>
 <p>Vibin’ had no launch boss, leaving 29 seasons. Nexus War had just one qualifying boss at launch, so it moved into the comparison group.</p>
 <p>Splashdown and Last Resort each launched with three qualifying bosses. Top Secret and Underground each had five. These four seasons averaged 77.6 against 61.6 for the other 25. None launched with exactly two, so the comparison can’t establish a minimum.</p>
@@ -1515,9 +1616,71 @@ function rewardSplit(low,high){
 }
 
 let scope='standard',mainKey='split',timeKey='full',matchKey='chapter'
-const scopeInputs=['gapRange','typeRange','exploreRange']
+const scopeInputs=['guestRange','gapRange','typeRange','stressRange','exploreRange']
 const scoped=rows=>selectedSeasons(rows,scope)
 let omitMidas=false
+// Both comparisons use the same season scores. Each dot represents one season.
+function guestComparison(rows){
+ const {guests,others,difference}=crossoverGrid(rows)
+ $('guestTitle').innerHTML='The crossover gap was<br> <em>'+signed(difference)+' points</em>'
+ $('sampleInfo').textContent=scope==='standard'?'I set aside OG and Chapter 2 Remix because they revisited earlier versions of the game. Of the remaining 41 seasons, 30 had bosses.':count(rows.length)+' with bosses meet the selected criteria.'
+ $('guestStory').innerHTML='The '+guests.length+' seasons with a guest boss averaged <strong>'+fixed(score(guests))+'</strong> out of 100. The '+others.length+' with only Fortnite originals averaged <strong>'+fixed(score(others))+'</strong>. Ratings varied widely in both groups.'
+ const groups=[['At least one guest boss',guests],['Fortnite originals only',others]]
+ const scale=v=>(v-30)/70*100
+ $('guestPlot').innerHTML=groups.map(([label,group],i)=>{
+  // Separate nearby scores vertically without changing their horizontal positions.
+  const last=[]
+  const dots=group.slice().sort((a,b)=>a.rating-b.rating).map(s=>{
+   let lane=0
+   while(last[lane]!=null && s.rating-last[lane]<4.15)lane++
+   last[lane]=s.rating
+   const y=Math.ceil(lane/2)*(lane%2?-1:1)*16
+   return '<i aria-hidden="true" style="--x:'+scale(s.rating)+'%;--y:'+y+'px"></i>'
+  }).join('')
+  return '<button class="dotGroup" data-index="'+i+'" aria-label="'+label+', '+count(group.length)+', average '+fixed(score(group))+'. Show ratings.">'+
+   '<span class="row dotLabel"><span>'+label+'<span class="small">'+count(group.length)+'</span></span><span class="value">'+fixed(score(group))+'</span></span>'+
+   '<span class="swarm"><span class="avgTick" style="left:'+scale(score(group))+'%"></span>'+dots+'</span></button>'
+ }).join('')+'<div class="swarmAxis" aria-hidden="true">'+[30,40,50,60,70,80,90,100].map(v=>'<span>'+v+'</span>').join('')+'</div>'
+ $('guestPlot').onclick=e=>{
+  const row=e.target.closest('.dotGroup')
+  if(row)list(...groups[row.dataset.index])
+ }
+}
+
+function compareWithoutBest(rows){
+ const ranked=rows.slice().sort(sortScore)
+ const first=ranked[0], trimmed=ranked.slice(1)
+ const guest=s=>s.guests.length>0
+ const tests=[
+  ['Guest boss vs. originals only',guest,['At least one guest boss','Fortnite originals only']],
+  ['2+ bosses with both rewards vs. 0 or 1',multiple,['2+ bosses with both rewards','0 or 1 boss with both rewards']]
+ ]
+ const cases=[['All '+ranked.length,ranked],['Without #1',trimmed]]
+ const changes=tests.map(([,test])=>cases.map(([,data])=>gap(...split(data,test))))
+ const [[before,after],[,remaining]]=changes
+ $('stressTitle').innerHTML=first.id==='22'?'What if we<br> remove Midas’<br> season?':'What if we<br> remove #1?'
+ $('stressStory').innerHTML='<strong>'+esc(first.title)+'</strong> ranked first at '+fixed(first.rating)+' out of 100. It had a guest boss and '+words(first.pairs.length)+' bosses offering both rewards. I removed it from both comparisons.'
+ const [a,b]=split(trimmed,multiple)
+ const guestChange=before>0&&after>0&&after<before/2?'fell by more than half to <strong>'+fixed(after)+' points</strong>':'went from <strong>'+signed(before)+' to '+signed(after)+' points</strong>'
+ $('stressResult').innerHTML='The crossover gap '+guestChange+'. '+(a.length===1?'The one remaining season':'The '+words(a.length)+' remaining seasons')+' with multiple bosses offering both rewards still led the other '+b.length+' by <strong>'+fixed(remaining)+' points</strong>.'
+ const min=Math.min(...changes.flat())<0?-3:0
+ const scale=v=>100*(v-min)/(20-min)
+ $('gapPairs').innerHTML=tests.map(([title],i)=>'<div class="pair"><h4>'+title+'</h4>'+cases.map(([label,data],j)=>{
+  const value=changes[i][j]
+  return '<button class="diffRow '+(j?'win':'')+'" data-i="'+i+'" data-j="'+j+'" aria-label="'+title+', '+label+', '+signed(value)+' points. Compare groups.">'+
+   '<span>'+label+'</span><span class="gapTrack" style="--zero:'+scale(0)+'%"><span class="fill" style="--w:'+Math.abs(scale(value)-scale(0))+'%;left:'+scale(Math.min(0,value))+'%"></span></span>'+
+   '<span class="value">'+signed(value)+'</span></button>'
+ }).join('')+'</div>').join('')
+ $('gapPairs').onclick=e=>{
+  const row=e.target.closest('.diffRow')
+  if(!row)return
+  const {i,j}=row.dataset
+  const [title,predicate,labels]=tests[i], [caption,data]=cases[j]
+  const body=split(data,predicate).map((group,n)=>'<h4>'+labels[n]+' · '+count(group.length)+' · '+fixed(score(group))+' average</h4>'+itemList(group)).join('')
+  show(title,'<p>'+caption+' · '+signed(changes[i][j])+' points</p>'+body)
+  bindItems(data,()=>row.click())
+ }
+}
 function plotMain(key){
  mainKey=key
  const available=scoped(full).filter(s=>s.names.length)
@@ -1531,8 +1694,9 @@ function plotMain(key){
  $('removeMidas').textContent=omitMidas?'Restore Midas’ season':'Remove Midas’ season'
  $('removeMidas').classList.toggle('restore',omitMidas)
  const result=gap(hi,lo)
- $('rewardTitle').innerHTML=key==='split'?'What about<br> the rewards?':rewards?'How many bosses<br> gave both?':'What if we count<br> every boss?'
- $('sampleStory').textContent=scope==='standard'?'Did players rate seasons higher when several bosses offered both rewards? I checked 43 seasons on Fortnite.GG. After excluding two throwbacks, I compared the 30 with bosses.':'I compared '+count(available.length)+' with bosses in this selection, counting each distinct boss once per season.'
+ $('rewardTitle').innerHTML=key==='split'?'The reward gap was<br> <em>'+signed(result)+' points</em>':rewards?'How many bosses<br> offered both?':'What if we count<br> every boss?'
+ $('sampleStory').textContent=key==='any'?'This view groups seasons by the number of bosses, whatever the rewards.':(scenario?'Top Secret, the highest-rated season, had both Deadpool and Midas, a Fortnite original. Each offered a rare item called a Mythic and access to a vault full of gear. ':'A boss like Midas offered a rare signature item called a Mythic and access to a vault full of gear. ')+'I regrouped the '+(omitMidas?'remaining ':'same ')+rows.length+' seasons by how many bosses offered both.'
+ $('ruleNote').textContent=key==='any'?'Select a bar to inspect each season’s bosses.':'I explored different cutoffs after seeing the ratings. These results can’t establish the ideal number of bosses.'
  $('gapReadout').innerHTML='Gap '+(omitMidas?'<span class="prior">'+signed(gap(...split(available,multiple)))+' → </span>':'')+'<strong>'+signed(result)+'</strong> pts'
  $('plotSub').textContent=count(rows.length)+(omitMidas?' · Removed from this chart only':' with bosses · Rating out of 100')
  const groups=(rewards?[0,1,2]:[1,2,3,4]).map(i=>[
@@ -1544,9 +1708,8 @@ function plotMain(key){
  else bars('barsMain',groups)
  let insight
  if(key==='split'){
-  insight='In '+words(hi.length)+' seasons, at least two bosses each gave players a rare signature item and access to a vault. Those seasons averaged <strong>'+fixed(result)+' points higher</strong> than the other '+lo.length+'.'
-  if(omitMidas)insight='Removing <strong>Top Secret</strong>, the highest-rated season, leaves '+words(hi.length)+' seasons with multiple bosses offering both rewards. They still averaged <strong>'+fixed(result)+' points higher</strong> than the other '+lo.length+'.'
-  else if(scenario)insight+=' Midas’ season, Top Secret, ranked first. Without it, the gap was still <strong>'+fixed(gap(hi.filter(s=>s.id!=='22'),lo))+' points</strong>.'
+  insight='In '+words(hi.length)+' seasons, at least two bosses each offered both rewards. Those seasons averaged <strong>'+fixed(score(hi))+'</strong>. The other '+lo.length+' averaged <strong>'+fixed(score(lo))+'</strong>.'
+  if(omitMidas)insight='After removing <strong>Top Secret</strong>, the '+words(hi.length)+' remaining seasons with multiple bosses offering both averaged <strong>'+fixed(score(hi))+'</strong>. The other '+lo.length+' averaged <strong>'+fixed(score(lo))+'</strong>.'
  }else if(rewards){
   const [none,one]=groups.map(g=>g[1])
   insight='Seasons where no boss offered both rewards averaged <strong>'+fixed(score(none))+'</strong>. With one such boss the average was <strong>'+fixed(score(one))+'</strong>. With two or more it was <strong>'+fixed(score(hi))+'</strong>.'
@@ -1617,10 +1780,10 @@ function drawRankings(){
  $('rankTitle').innerHTML=few?'A much smaller<br> comparison':top===3?'All five made<br> the top ten':'The top four<br> had a guest'
  $('rankStory').innerHTML=few?
   'Only <strong>Underground</strong> and <strong>Last Resort</strong> had several bosses with both rewards in this selection. Peter Griffin was the only guest who offered both.':
-  'How did my Deadpool theory hold up? Seasons with a guest boss averaged <strong>'+fixed(crossoverGrid(all).difference)+' points higher</strong> than those with only Fortnite originals. The top '+words(top)+' out of '+all.length+' all had a guest who offered both rewards.'
+  'Of the '+words(featured.length)+' seasons with multiple bosses offering both rewards, <strong>'+words(top)+' included a guest who offered both</strong>. Those seasons took the top '+words(top)+' spots out of all '+all.length+', averaging '+fixed(score(guests))+' out of 100.'
  $('rankNote').textContent=few?'One season on either side is too little to tell what the character added.':
-  'But Deadpool joined Top Secret in week seven. Midas and four other Fortnite originals offered both rewards from day one. The ratings can’t tell us how much the guest added.'
- $('rankCount').textContent='The '+words(featured.length)+' seasons'
+  'In the other two, only Fortnite originals offered both rewards. With so few seasons, it’s hard to tell how much a guest added.'
+ $('rankCount').textContent='2+ bosses with both rewards'
  $('rankScope').textContent='Rank among '+all.length+' seasons with bosses'
  $('rankFoot').textContent='Gold marks a guest who offered both rewards. Select a season to see its bosses.'
  $('rankings').innerHTML=featured.map(s=>{
@@ -1693,6 +1856,8 @@ function timing(key){
  const opening=scoped(launch).filter(s=>s.names.length)
  const [rich,rest]=split(opening,multiple)
  $('arrivalTitle').textContent='Who was there on day one?'
+ const nGuests=rich.filter(hasIP).length
+ $('launchTake').innerHTML='I checked which bosses were there on day one. The '+words(rich.length)+' seasons that launched with multiple bosses offering both rewards averaged <strong>'+fixed(gap(rich,rest))+' points higher</strong> than the other '+rest.length+' with bosses at launch. Only '+words(nGuests)+' of the '+words(rich.length)+' had a guest offering both.'
  $('launchSummary').innerHTML='In '+count(rich.length)+', several bosses offered a signature item and a vault from day one. Those seasons averaged <strong>'+fixed(gap(rich,rest))+' points higher</strong> than the other '+rest.length+' with bosses at launch.'
  $('arrivalStory').innerHTML=few?'Only Underground and Last Resort had multiple bosses with both rewards. Both qualified from day one.':'Among the '+words(results.full.rows.length)+' seasons with multiple bosses offering both rewards, crossovers looked like a stronger bet. But <strong>Deadpool</strong> joined in week seven, and <strong>Iron Man</strong> arrived late too.'
  const story={
@@ -1907,6 +2072,9 @@ function updateRange(value,origin){
  $('test').querySelector('[value="midas"]').disabled=!ids.has('22')
  $('test').querySelector('[value="copies"]').disabled=!ids.has('42')&&!ids.has('43')
  if($('test').selectedOptions[0].disabled)$('test').value='default'
+ const rated=scoped(full).filter(s=>s.names.length)
+ guestComparison(rated)
+ compareWithoutBest(rated)
  plotMain(mainKey)
  check()
  drawTypes()
@@ -1915,7 +2083,7 @@ function updateRange(value,origin){
  timing(timeKey)
  drawExplorer()
  if(origin==='exploreRange')revealExplorer()
- else if(origin!=='init')resetViewAfterClick(document.querySelector(origin==='typeRange'?'.leaderboard':'.intro'))
+ else if(origin!=='init')resetViewAfterClick($(origin).closest('.split').lastElementChild)
 }
 for(const id of scopeInputs){
  $(id).innerHTML=ranges.map(([key,title,test])=>'<option value="'+key+'">'+title+(id==='exploreRange'?' ('+full.filter(test).length+')':'')+'</option>').join('')
@@ -2416,13 +2584,13 @@ async function selectClip(){
  video.src=src
 }
 
-const beats=['.intro','#crossovers','#recommendation','#evidence'].map(s=>document.querySelector(s))
+const beats=scenes.map(panel=>panel.closest('section'))
 // Only visible sections run the ambient CSS animations.
 const ambient=new IntersectionObserver(entries=>{
  for(const entry of entries)entry.target.classList.toggle('inView',entry.isIntersecting)
 })
 for(const section of [opening,...beats])ambient.observe(section)
-const watched=['#barsMain','#rankings','#dumbbells','#allSeasons','#timing','#ipSeasons','#types','#timeline','#heatmap']
+const watched=['#guestPlot','#gapPairs','#barsMain','#rankings','#dumbbells','#allSeasons','#timing','#ipSeasons','#types','#timeline','#heatmap']
 const chartBoxes=new Map()
 const put=(el,key,x)=>{
  const n=x.toFixed(4)
@@ -2435,7 +2603,7 @@ function refreshCharts(){
   if(!el)continue
   chartBoxes.set(el,{
    fork:el.querySelector('.rewardFork'),
-   rows:[...el.querySelectorAll('.barRow,.bell:not(.axisRow),.ipRow,.rankRow,.combo,.col,.matrix tbody td,#timing button')],
+   rows:[...el.querySelectorAll('.dotGroup,.diffRow,.barRow,.bell:not(.axisRow),.ipRow,.rankRow,.combo,.col,.matrix tbody td,#timing button')],
    paths:[...el.querySelectorAll('.routes path')],nodes:[...el.querySelectorAll('.yieldNode')]
   })
  }
@@ -2574,7 +2742,7 @@ function draw(){
  let travel=0
  for(let i=0;i<positions.length;i++){
   const r=positions[i]
-  travel+=clamp((h-r.top)/(h+r.height))*[.31,.32,.29,.08][i]
+  travel+=clamp((h-r.top)/(h+r.height))*[.21,.22,.18,.17,.16,.06][i]
  }
  const position=still?0:120*p+96*travel*smooth(data,.07,.33)
  dim=(still?smooth(y/h,0,.32):smooth(data,0,.4))*(.886+.029*ending)
@@ -2593,7 +2761,7 @@ function draw(){
   put(story,'--text',still?1:smooth(ratio,.04,.96))
   if(story.classList.contains('takeaway'))put(story,'--second',still?1:smooth(ratio,.49,1))
  }
- if(y>total-3&&positions[3].top<h)current='evidence'
+ if(y>total-3&&positions[positions.length-1].top<h)current='evidence'
  setActive(current)
  charts(h)
 }
@@ -2617,7 +2785,7 @@ window.addEventListener('scroll',sync,{passive:true})
 window.addEventListener('resize',layout)
 new ResizeObserver(sync).observe(document.body)
 const observer=new MutationObserver(refreshCharts)
-for(const id of ['barsMain','rankings','dumbbells','allSeasons','ipSeasons','types','explorer'])observer.observe(document.getElementById(id),{childList:true,subtree:id==='explorer'})
+for(const id of ['guestPlot','gapPairs','barsMain','rankings','dumbbells','allSeasons','ipSeasons','types','explorer'])observer.observe(document.getElementById(id),{childList:true,subtree:id==='explorer'})
 document.addEventListener('focusin',sync)
 document.addEventListener('focusout',sync)
 refreshCharts()

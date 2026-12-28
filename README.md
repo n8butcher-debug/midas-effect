@@ -4,13 +4,28 @@
 
 **[Open the interactive story](https://n8butcher-debug.github.io/midas-effect/)** · [Explore the seasons](https://n8butcher-debug.github.io/midas-effect/#seasons) · [See the launch recommendation](https://n8butcher-debug.github.io/midas-effect/#recommendation)
 
-**Do great bosses make better Fortnite seasons?** In Fortnite, you can fight powerful enemies called bosses. The rewards change from season to season.
+**Do great bosses make better Fortnite seasons?** I compared [Fortnite.GG player ratings](https://fortnite.gg/rankings/seasons?sort=date) with the bosses and rewards in 43 completed seasons. A season can change the map, weapons and enemies, so the ratings describe the entire experience.
 
-I thought seasons with famous guest bosses would score higher. Marvel’s Deadpool was in the highest-rated season on Fortnite.GG. So was Midas, a Fortnite original. Beat either boss and you got his signature weapon and a key to a vault full of gear.
+## My hypothesis
 
-Did players give higher ratings to seasons where several bosses offered both rewards? I compared 30 seasons with bosses using Fortnite.GG player ratings. In five, at least two bosses each offered a signature item or ability and access to a vault. Those five averaged **78.8 out of 100** against **60.4** for the other 25, an **18.4-point gap**.
+I expected seasons with guest bosses like Marvel’s Deadpool to earn higher ratings than seasons with only Fortnite originals. After setting aside two throwbacks, 30 seasons had bosses. The 16 with a crossover boss averaged **64.9** out of 100. The 14 with only Fortnite originals averaged **61.8**, a difference of **3.1 points**.
 
-## Does one season explain it?
+## What the highest-rated season suggested
+
+Top Secret featured both Deadpool and Midas, a Fortnite original. Each offered a rare signature item called a Mythic and access to a vault. I regrouped the same 30 seasons by how many bosses offered both rewards.
+
+Five seasons had at least two such bosses. They averaged **78.8** against **60.4** for the other 25. The three that included a guest offering both ranked **first, second and third**. All five ranked in the top ten.
+
+## Did Top Secret drive both results?
+
+| Comparison | All 30 seasons | Without Top Secret |
+| --- | ---: | ---: |
+| Guest boss vs. Fortnite originals only | +3.1 | +1.4 |
+| 2+ bosses offering both rewards vs. 0 or 1 | +18.4 | +15.6 |
+
+The first gap fell by more than half. The second remained substantial. These are two ways of grouping the same seasons, so the differences cannot isolate the contribution of a guest character or a reward.
+
+## Other checks
 
 I took out one season at a time. Removing Top Secret, Midas’ season, reduced the 18.4-point gap more than removing any other season. The remaining four still averaged **15.6 points higher**. The gap between group medians using all 30 seasons was 14.6 points.
 
@@ -27,17 +42,11 @@ The last row shows why I’m cautious about the size of the gap. Only three- and
 
 For each matched comparison I averaged the differences within groups, weighting by `a × b / (a + b)` for the two sample sizes. This gives more weight to groups with more seasons on both sides. Each row uses only seasons that can contribute to that comparison.
 
-## What about the crossovers?
-
-Across 30 seasons with bosses, the 16 with any crossover boss averaged 64.9 against 61.8 for the other 14. Among the seasons with only Fortnite originals, the two with multiple bosses offering both rewards still led the other 12 by 11.2 points.
-
-All five seasons with multiple bosses offering both rewards made the top ten. The three where a guest offered both ranked **first, second and third** out of 30. They averaged 83.8. But Deadpool joined Top Secret in week seven. Count only bosses present at launch and just one season, Underground, still meets both conditions.
-
 ## My advice to Epic Games
 
-Launch each season with several bosses like Midas. Give each one a signature item and access to a vault full of gear. I’d keep the crossovers, too. If I beat Deadpool, I want his pistols.
+Launch each season with several bosses offering a signature Mythic and vault access. I’d pair crossover bosses with the same rewards.
 
-That’s my design recommendation. Players rated whole seasons, so I can’t isolate how much the fights, the rewards or the characters contributed to their ratings.
+When I counted only bosses present at launch, four seasons met the reward rule. They averaged **16.0 points higher** than the other 25 with bosses on day one. Just one of those four, Underground, had a guest offering both rewards at launch. Deadpool joined Top Secret in week seven. That leaves little evidence for an independent crossover benefit.
 
 ## Reproduce the results
 
