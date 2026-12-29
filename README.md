@@ -1,10 +1,10 @@
 # The Midas Effect
 
-[![The Midas Effect by Nathan Butcher. Do great bosses make better Fortnite seasons?](preview.jpg)](https://n8butcher-debug.github.io/midas-effect/)
+[![The Midas Effect by Nathan Butcher. Do guest stars make a better Fortnite season?](preview.jpg)](https://n8butcher-debug.github.io/midas-effect/)
 
 **[Open the interactive story](https://n8butcher-debug.github.io/midas-effect/)** · [Explore the seasons](https://n8butcher-debug.github.io/midas-effect/#seasons) · [See the launch recommendation](https://n8butcher-debug.github.io/midas-effect/#recommendation)
 
-**Do great bosses make better Fortnite seasons?** I compared [Fortnite.GG player ratings](https://fortnite.gg/rankings/seasons?sort=date) with the bosses and rewards in 43 completed seasons. A season can change the map, weapons and enemies, so the ratings describe the entire experience.
+**Do guest stars make a better Fortnite season?** I compared [Fortnite.GG player ratings](https://fortnite.gg/rankings/seasons?sort=date) with the bosses and rewards in 43 completed seasons. A season can change the map, weapons and enemies, so the ratings describe the entire experience.
 
 ## My hypothesis
 
@@ -12,7 +12,7 @@ I expected seasons with guest bosses like Marvel’s Deadpool to earn higher rat
 
 ## What the highest-rated season suggested
 
-Top Secret featured both Deadpool and Midas, a Fortnite original. Each offered a rare signature item called a Mythic and access to a vault. I regrouped the same 30 seasons by how many bosses offered both rewards.
+In Top Secret, Deadpool [took over the Yacht in week seven](https://www.fortnite.com/news/the-fortnite-deadpool-outfit-is-here-and-deadpool-has-taken-over-the-yacht). Midas, a Fortnite original, [guarded the Agency](https://www.pcgamer.com/fortnite-vault-locations/) from day one. Each offered a rare signature item called a Mythic and access to a vault. I regrouped the same 30 seasons by how many bosses offered both rewards.
 
 Five seasons had at least two such bosses. They averaged **78.8** against **60.4** for the other 25. The three that included a guest offering both ranked **first, second and third**. All five ranked in the top ten.
 
@@ -44,7 +44,7 @@ For each matched comparison I averaged the differences within groups, weighting 
 
 ## My advice to Epic Games
 
-Launch each season with several bosses offering a signature Mythic and vault access. I’d pair crossover bosses with the same rewards.
+Keep the guest stars and launch each season with several bosses like Midas. Give each one a signature weapon and access to a vault.
 
 When I counted only bosses present at launch, four seasons met the reward rule. They averaged **16.0 points higher** than the other 25 with bosses on day one. Just one of those four, Underground, had a guest offering both rewards at launch. Deadpool joined Top Secret in week seven. That leaves little evidence for an independent crossover benefit.
 
