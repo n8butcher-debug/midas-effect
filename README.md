@@ -2,13 +2,13 @@
 
 [![What Makes a Great Fortnite Season? By Nathan Butcher.](preview.jpg)](https://n8butcher-debug.github.io/midas-effect/)
 
-**[Open the interactive story](https://n8butcher-debug.github.io/midas-effect/)** · [Explore the seasons](https://n8butcher-debug.github.io/midas-effect/#seasons) · [See the launch recommendation](https://n8butcher-debug.github.io/midas-effect/#launchPlan)
+**[Open the interactive story](https://n8butcher-debug.github.io/midas-effect/)** · [Explore the seasons](https://n8butcher-debug.github.io/midas-effect/#seasons) · [See the launch recommendation](https://n8butcher-debug.github.io/midas-effect/#recommendation)
 
-I ranked 43 completed seasons using [Fortnite.GG player ratings](https://fortnite.gg/rankings/seasons?sort=date). The top two, Top Secret and Nexus War, had boss fights. The next three, Fortnite OG, Worlds Collide and You Better Watch Out, had none. So when a season does include bosses, which fights are worth bringing back?
+I thought players would give higher ratings to seasons where they could fight a famous guest like Marvel’s Deadpool. I checked [Fortnite.GG player ratings](https://fortnite.gg/rankings/seasons?sort=date) for 43 completed seasons. Among the 30 seasons in my boss comparison, the gap was **3.1 points** for guest characters and **18.4 points** for a particular pair of rewards. Players rated whole seasons, so I can’t isolate what caused either gap.
 
-## My hypothesis
+## Who players fought
 
-Bosses are powerful enemies controlled by the game. I expected seasons with guest bosses like Marvel’s Deadpool to earn higher ratings than seasons with only Fortnite originals. After setting aside two throwbacks, 30 seasons had bosses. The 16 with a crossover boss averaged **64.9** out of 100. The 14 with only Fortnite originals averaged **61.8**, a difference of **3.1 points**.
+A boss is a powerful enemy controlled by the game. Of the 43 seasons, 31 had boss fights. I set aside Chapter 2 Remix because it revisited an earlier island. The 16 with a crossover boss averaged **64.9** out of 100. The 14 with only Fortnite originals averaged **61.8**, a difference of **3.1 points**.
 
 ## What the highest-rated season suggested
 
