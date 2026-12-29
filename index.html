@@ -2956,6 +2956,9 @@ async function selectClip(){
  const key=portrait.matches?'tall':'wide'
  if(still||sequence===key)return
  sequence=key
+ // Fetch the high-resolution reveal while the vault is still closed. It can
+ // stand in immediately when a reader jumps ahead of the video stream.
+ loadHeadline()
  loading?.abort()
  const request=loading=new AbortController()
  if(sourceURL)URL.revokeObjectURL(sourceURL)
