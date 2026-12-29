@@ -1459,6 +1459,50 @@ footer .row{align-items:flex-start;flex-direction:column}
  .film #filmTitle h1{font-size:11.3svh}
  .film #filmTitle .lead{max-width:52vw;font-size:.78rem}
 }
+
+/* Chapter 7 · one mark per distinct boss, including midseason replacements. */
+.film #launchPlan{scroll-margin-top:78px}
+.film #launchPlan .wrap{margin-bottom:clamp(38px,5vw,78px)}
+.film #launchPlan .split{grid-template-columns:40% 53%}
+.film #launchTitle{font-size:clamp(2.05rem,3.6vw,3.65rem);text-wrap:balance}
+.film #launchTitle em{display:block}
+.film #launchPlan a,#splashdown{color:var(--aqua);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.film #launchPlan a:hover,#splashdown:hover{color:var(--gold)}
+#countStory strong{color:var(--gold)}
+.launchFigure{min-width:0;--mark:clamp(12px,1.32vw,19px)}
+.launchFigure figcaption{font:700 clamp(1.45rem,2.2vw,2rem)/1.12 Barlow,Arial,sans-serif;text-transform:uppercase;letter-spacing:-.015em}
+.launchKey,.launchKey span{display:flex;gap:1.4em;align-items:center}
+.launchKey{margin:14px 0 18px;font-size:.92rem;color:#d4e3f6}
+.launchKey span{gap:.57em}
+.launchFigure i{display:block;box-sizing:border-box;background:var(--gold);width:100%;max-width:var(--mark);transform:skew(-7deg);aspect-ratio:.78;border-radius:2px}
+.launchFigure .later{background:#84e6fc1a;border:2px solid var(--aqua)}
+.launchKey i{width:.75em}
+.launchRow{display:grid;grid-template-columns:30% 47% 13% 10%;width:100%;align-items:center;min-height:clamp(49px,4vw,62px);border-bottom:1px solid var(--line);line-height:1.25;font-weight:700;font-size:clamp(.87rem,1.15vw,1.02rem);letter-spacing:-.018em}
+.launchRow>span:first-child{padding-right:8px}
+.launchRow b,.launchHead span:nth-child(n+3){text-align:center}
+.launchRow b{font-size:1.28em;font-variant-numeric:tabular-nums}
+.launchRow b:first-of-type{color:var(--gold)}
+.launchHead{min-height:35px;color:var(--muted);font-weight:400;font-size:clamp(.78rem,1vw,.91rem)}
+.launchMarks{display:grid;grid-template-columns:repeat(var(--maxBosses),1fr);gap:clamp(3px,.44vw,7px);padding-right:8%;align-items:center;transform:scaleX(var(--growth,1));transform-origin:left}
+.launchRow:is(button):is(:hover,:focus-visible){background:#69c4ff15;color:var(--aqua)}
+.launchFigure .small{display:block;margin-top:14px}
+@media(max-width:1000px){
+ .film #launchPlan .split{grid-template-columns:41% 55%}
+ .launchRow{grid-template-columns:30% 44% 16% 10%}
+ .launchKey{font-size:.84rem}
+}
+@media(max-width:760px){
+ .film #launchPlan .split{display:flex;flex-direction:column;gap:27px;align-items:stretch}
+ .film #launchTitle{font-size:clamp(1.96rem,8vw,2.85rem)}
+ .launchRow{min-height:47px;grid-template-columns:32% 41% 16% 11%;font-size:clamp(.8rem,3.48vw,.98rem)}
+ .launchHead{font-size:clamp(.69rem,3vw,.86rem);min-height:30px}
+ .launchKey{margin:10px 0 9px}
+ .launchMarks{padding-right:6%}
+ .launchFigure .later{border-width:1.5px}
+ .launchFigure .small{font-size:.82rem}
+}
+
+
 </style>
 </head>
 <body class="film" id="top">
@@ -1476,7 +1520,7 @@ footer .row{align-items:flex-start;flex-direction:column}
 <header><div id="filmLine"></div><div class="wrap head">
 <a class="brand" href="#top" aria-label="What Makes a Great Fortnite Season? By Nathan Butcher, back to top"><svg><use href="#card"/></svg><span>Nathan Butcher</span></a>
 <button id="jump" aria-controls="sections" aria-expanded="false">Jump to</button>
-<nav id="sections" aria-label="Main"><a href="#findings">Guest stars</a><a href="#clue">The clue</a><a href="#rewards">Rewards</a><a href="#crossovers">Rankings</a><a href="#without">Stress test</a><a href="#recommendation">My take</a><a href="#evidence">Explore</a></nav>
+<nav id="sections" aria-label="Main"><a href="#findings">Guest stars</a><a href="#clue">The clue</a><a href="#rewards">Rewards</a><a href="#crossovers">Rankings</a><a href="#without">Stress test</a><a href="#launchPlan">My take</a><a href="#evidence">Explore</a></nav>
 <button id="motionSwitch" aria-pressed="true">Motion on</button>
 </div></header>
 <main>
@@ -1599,9 +1643,28 @@ footer .row{align-items:flex-start;flex-direction:column}
 </div>
 </div>
 </section>
+<section id="launchPlan" aria-labelledby="launchTitle">
+<div class="wrap filmPanel">
+<div class="split">
+<div class="story">
+<h2 id="launchTitle">Why start with <em>fewer bosses?</em></h2>
+<p>From Showdown to Treasure Hunters, the number of bosses on day one fell from four to one. <strong>Both seasons had four in total.</strong></p>
+<p>Epic <a href="https://communities.epicgames.com/thread/set-sail-for-fortnite-treasure-hunters-the-greatest-adventure-of-all-time/Pmud" target="_blank" rel="noopener">scheduled weekly arrivals</a> for Treasure Hunters. I can see how a new fight might bring players back. But in week one, anyone looking for a boss had to head for A$AP Rocky’s ship.</p>
+<p>Once the fights were spread across the island, <a href="https://communities.epicgames.com/thread/v43-10-fortnite-treasure-hunters-update-notes/CoOG" target="_blank" rel="noopener">Epic guaranteed a weapon</a> for beating a boss. I’d give players that choice of fights on day one.</p>
+</div>
+<figure class="launchFigure" aria-labelledby="launchCaption">
+<figcaption id="launchCaption">Chapter 7 bosses</figcaption>
+<div class="launchKey"><span><i></i>Day one</span><span><i class="later"></i>Added later</span></div>
+<div class="launchRow launchHead" aria-hidden="true"><span>Season</span><span></span><span>Day one</span><span>Total</span></div>
+<div id="chapterLaunch"></div>
+<p class="small">Select a season to see its bosses and sources.</p>
+</figure>
+</div>
+</div>
+</section>
 <section class="wrap" id="bossCount" aria-labelledby="countTitle">
 <div>
-<h3 id="countTitle">Could it just be more bosses?</h3>
+<h3 id="countTitle">Do rewards still matter with the same number of bosses?</h3>
 <p id="countStory"></p>
 </div>
 <div class="countResult">
@@ -1616,7 +1679,7 @@ footer .row{align-items:flex-start;flex-direction:column}
 <h2>Keep the guest stars.<br> <em>Make the fight pay off.</em></h2>
 <p><button id="fourthPlace" type="button">Worlds Collide</button> ranked fourth out of 43 without a single boss fight.</p>
 <p id="conclusion"></p>
-<p class="payoff">For seasons with bosses, I’d recommend that Epic Games <b>bring in several like Midas from day one.</b> Give each one a signature weapon and a key to a vault full of gear.</p>
+<p class="payoff">I’d ask Epic Games to test the setup from <button id="splashdown" type="button">Splashdown</button>. <b>Start with three bosses</b> in different parts of the map, each with a signature weapon and a vault key. Save a guest for the next update.</p>
 </div>
 <div aria-hidden="true" class="rewardStage">
 <span class="prop base" style="left:10.677083333333334%;top:56.13496932515337%;width:78.64583333333333%;height:39.263803680981596%"><img fetchpriority="low" decoding="async" alt="" data-cols="4" data-rows="6" style="width:400%;height:600%" src="../cuts/base.webp?v=510792"></span><span class="prop card" style="left:47.135416666666664%;top:20.245398773006134%;width:46.09375%;height:50%"><img fetchpriority="low" decoding="async" alt="" data-cols="4" data-rows="6" style="width:400%;height:600%" src="../cuts/card.webp?v=516388"></span><span class="prop blade" style="left:10.416666666666666%;top:2.7607361963190185%;width:38.541666666666664%;height:63.80368098159509%"><img fetchpriority="low" decoding="async" alt="" data-cols="6" data-rows="4" style="width:600%;height:400%" src="../cuts/blade.webp?v=630182"></span>
@@ -2031,6 +2094,25 @@ function guestComparison(rows){
 }
 $('seeCase').onclick=()=>details(full.find(s=>s.id==='22'))
 $('fourthPlace').onclick=()=>details(full.find(s=>s.id==='15'))
+$('splashdown').onclick=()=>details(launch.find(s=>s.id==='23'))
+
+// The Chapter 7 timeline shows distinct bosses across the season, including replacements.
+function drawChapterLaunch(){
+ const seasons=full.filter(s=>s.c===7)
+ const chart=$('chapterLaunch')
+ chart.style.setProperty('--maxBosses',Math.max(...seasons.map(s=>s.names.length)))
+ chart.innerHTML=seasons.map(s=>{
+  const day=s.boss.launch.length,later=s.names.length-day
+  const tally='<i></i>'.repeat(day)+'<i class="later"></i>'.repeat(later)
+  const label=esc(s.title)+', '+day+' on day one, '+later+' added later, '+s.names.length+' total. See bosses and sources.'
+  return '<button type="button" class="launchRow" data-id="'+s.id+'" aria-label="'+label+'"><span>'+esc(s.title)+'</span><span class="launchMarks" aria-hidden="true">'+tally+'</span><b>'+day+'</b><b>'+s.names.length+'</b></button>'
+ }).join('')
+ chart.onclick=e=>{
+  const row=e.target.closest('button')
+  if(row)details(seasons.find(s=>s.id===row.dataset.id))
+ }
+}
+drawChapterLaunch()
 // This is the overall ranking, independent of the boss-season filters.
 function showAllRatings(){
  const ranked=full.slice().sort(sortScore)
@@ -2297,7 +2379,7 @@ function timing(key){
  $('conclusion').innerHTML='In the '+selected.length+' seasons I compared, the ratings gap was larger for boss rewards (<strong>'+signed(gap(high,other))+' points</strong>) than for guest stars (<strong>'+signed(guestGap)+'</strong>). The scores cover whole seasons. A new map or better weapons could also explain the difference.'
  const matched=chapterCheck(opening,'launch',true)
  const both=sum(matched.blocks.map(b=>b.a.length)),numOthers=sum(matched.blocks.map(b=>b.b.length))
- $('countStory').textContent='I counted only bosses present on day one. Of '+count(opening.length)+' with a boss at launch, '+words(rich.length)+' had at least two like Midas. Their lead shrank when I compared seasons that started with the same number of bosses. Only '+count(both+numOthers)+' fit that comparison.'
+ $('countStory').innerHTML='Of '+count(opening.length)+' with bosses on day one, '+words(rich.length)+' had at least two bosses who offered a signature item and a vault key. When I matched the number of bosses at launch, the ratings gap was still <strong>'+fixed(matched.adjusted)+' points</strong> in their favor. Only '+count(both+numOthers)+' fit that comparison.'
  $('launchRaw').textContent=signed(gap(rich,rest))+' pts'
  $('launchMatched').textContent=signed(matched.adjusted)+' pts'
  $('launchN').textContent=rich.length+' vs. '+count(rest.length)
@@ -3034,7 +3116,7 @@ const ambient=new IntersectionObserver(entries=>{
  for(const entry of entries)entry.target.classList.toggle('inView',entry.isIntersecting)
 })
 for(const section of [opening,...beats])ambient.observe(section)
-const watched=['#guestPlot','#gapPairs','#barsMain','#rankings','#dumbbells','#allSeasons','#timing','#ipSeasons','#types','#timeline','#heatmap']
+const watched=['#guestPlot','#chapterLaunch','#gapPairs','#barsMain','#rankings','#dumbbells','#allSeasons','#timing','#ipSeasons','#types','#timeline','#heatmap']
 const chartBoxes=new Map()
 const put=(el,key,x)=>{
  const n=x.toFixed(4)
@@ -3047,7 +3129,7 @@ function refreshCharts(){
   if(!el)continue
   chartBoxes.set(el,{
    fork:el.querySelector('.rewardFork'),
-   rows:[...el.querySelectorAll('.dotGroup,.diffRow,.barRow,.bell:not(.axisRow),.ipRow,.rankBar,.combo,.col,.matrix tbody td,#timing button')],
+   rows:[...el.querySelectorAll('.dotGroup,.launchRow,.diffRow,.barRow,.bell:not(.axisRow),.ipRow,.rankBar,.combo,.col,.matrix tbody td,#timing button')],
    paths:[...el.querySelectorAll('.routes path')],nodes:[...el.querySelectorAll('.yieldNode')]
   })
  }
@@ -3194,7 +3276,7 @@ function draw(){
  let travel=0
  for(let i=0;i<positions.length;i++){
   const r=positions[i]
-  travel+=clamp((h-r.top)/(h+r.height))*[.17,.12,.19,.17,.15,.14,.06][i]
+  travel+=clamp((h-r.top)/(h+r.height))*[.17,.12,.19,.17,.12,.08,.09,.06][i]
  }
  const position=still?0:120*p+96*travel*smooth(data,.07,.33)
  dim=(still?smooth(y/h,0,.32):smooth(data,0,.4))*(.927+.01*ending)
@@ -3214,7 +3296,7 @@ function draw(){
   if(story.classList.contains('takeaway'))put(story,'--second',still?1:smooth(ratio,.49,1))
  }
  if(y>total-3&&positions[positions.length-1].top<h)current='evidence'
- setActive(current)
+ setActive(current==='recommendation'?'launchPlan':current)
  charts(h)
 }
 function sync(){if(!ticking){ticking=true;requestAnimationFrame(draw)}}

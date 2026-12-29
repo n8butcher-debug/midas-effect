@@ -2,7 +2,7 @@
 
 [![What Makes a Great Fortnite Season? By Nathan Butcher.](preview.jpg)](https://n8butcher-debug.github.io/midas-effect/)
 
-**[Open the interactive story](https://n8butcher-debug.github.io/midas-effect/)** · [Explore the seasons](https://n8butcher-debug.github.io/midas-effect/#seasons) · [See the launch recommendation](https://n8butcher-debug.github.io/midas-effect/#recommendation)
+**[Open the interactive story](https://n8butcher-debug.github.io/midas-effect/)** · [Explore the seasons](https://n8butcher-debug.github.io/midas-effect/#seasons) · [See the launch recommendation](https://n8butcher-debug.github.io/midas-effect/#launchPlan)
 
 I ranked 43 completed seasons using [Fortnite.GG player ratings](https://fortnite.gg/rankings/seasons?sort=date). The top two, Top Secret and Nexus War, had boss fights. The next three, Fortnite OG, Worlds Collide and You Better Watch Out, had none. So when a season does include bosses, which fights are worth bringing back?
 
@@ -42,9 +42,15 @@ The last row shows why I’m cautious about the size of the gap. Only three- and
 
 For each matched comparison I averaged the differences within groups, weighting by `a × b / (a + b)` for the two sample sizes. This gives more weight to groups with more seasons on both sides. Each row uses only seasons that can contribute to that comparison.
 
+## Why start with fewer bosses?
+
+Across the five completed seasons of Chapter 7, the launch counts were 3, 4, 3, 2 and 1. Over those full seasons I counted 4, 4, 3, 9 and 4 distinct bosses. Showdown and Treasure Hunters both had four, but Treasure Hunters started with just one.
+
+Epic [announced weekly arrivals for Treasure Hunters](https://communities.epicgames.com/thread/set-sail-for-fortnite-treasure-hunters-the-greatest-adventure-of-all-time/Pmud). I can see how saving a fight for the next update might bring players back. Once there were several fights to choose from around the island, [Epic guaranteed a weapon for beating a boss](https://communities.epicgames.com/thread/v43-10-fortnite-treasure-hunters-update-notes/CoOG). I’d give players that choice from day one.
+
 ## My advice to Epic Games
 
-Worlds Collide ranked fourth out of 43 without a single boss. For seasons that do include boss fights, I’d keep the guests and launch with several bosses like Midas. Give each one a signature weapon and access to a vault.
+Worlds Collide ranked fourth out of 43 without a single boss. For a season with bosses, I’d test Splashdown’s setup again. Start with three bosses in different parts of the map, each with a signature weapon and a vault key. Save a guest for a later update. The 7.1-point gap among launches with the same number of bosses gives me a reason to test this. The sample is too small to tell us the ideal number of bosses.
 
 When I counted only bosses present at launch, four seasons met the reward rule. They averaged **16.0 points higher** than the other 25 with bosses on day one. Just one of those four, Underground, had a guest offering both rewards at launch. Deadpool joined Top Secret in week seven. That leaves little evidence for an independent crossover benefit.
 
